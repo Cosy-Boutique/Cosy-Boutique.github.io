@@ -2961,13 +2961,41 @@ function renderCollectionsGallery() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     attachAddToCartListeners();
 }
+    // ============================================
+    // GALERIE DE COLLECTIONS & UNIVERS
+    // ============================================
+    function renderCollectionsGallery() {
+        const grid = document.getElementById('collectionsGalleryGrid');
+        if (!grid) return;
 
-    // ============================================
-    // UNIVERS DE COLLECTION (fond dynamique par collection)
-    // ============================================
+        grid.innerHTML = COLLECTIONS.map(col => {
+            const count = PRODUCTS.filter(p => p.collection === col.slug).length;
+            const imageUrl = getImageUrl(col.tileImage, true);
+            return `
+                <div class="collection-tile" data-collection="${col.slug}">
+                    <img src="${imageUrl}" alt="${col.name}" onerror="this.style.background='#e8e0d5';this.removeAttribute('src');">
+                    <span class="collection-tile-badge">Collection</span>
+                    <div class="collection-tile-caption">
+                        <h3>${col.name}</h3>
+                        <p>${count} pièce${count > 1 ? 's' : ''}</p>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        grid.querySelectorAll('.collection-tile').forEach(tile => {
+            tile.addEventListener('click', () => {
+                openCollectionUniverse(tile.dataset.collection);
+            });
+        });
+    }
+
     function openCollectionUniverse(slug) {
-        const col = COLLECTIONS[slug];
-        if (!col) return;
+        const col = COLLECTIONS.find(c => c.slug === slug);
+        if (!col) {
+            console.warn("Collection introuvable:", slug);
+            return;
+        }
 
         document.getElementById('section-accueil').style.display = 'none';
         document.getElementById('section-collections-gallery').style.display = 'none';
@@ -2975,62 +3003,78 @@ function renderCollectionsGallery() {
         document.getElementById('section-personnalisation').style.display = 'none';
 
         const universe = document.getElementById('section-collection-universe');
-        const bg = document.getElementById('collectionUniverseBg');
-        const overlay = document.getElementById('collectionUniverseOverlay');
+        universe.style.display = 'flex';
 
+        const bg = document.getElementById('collectionUniverseBg');
         if (col.backgroundVideo) {
-            bg.innerHTML = `
-                <video autoplay muted loop playsinline poster="${getImageUrl(col.backgroundImage, true)}">
-                    <source src="${getImageUrl(col.backgroundVideo, true)}" type="video/mp4">
-                </video>
-            `;
+            bg.innerHTML = `<video autoplay muted loop playsinline><source src="${col.backgroundVideo}" type="video/mp4"></video>`;
         } else {
-            bg.innerHTML = `<img src="${getImageUrl(col.backgroundImage, true)}" alt="${col.name}">`;
+            bg.innerHTML = `<img src="${col.backgroundImage}" alt="${col.name}" onerror="this.style.background='#2f2b28';this.removeAttribute('src');">`;
         }
-        overlay.style.background = col.overlayGradient || 'rgba(0,0,0,0.4)';
+        document.getElementById('collectionUniverseOverlay').style.background = col.overlayGradient || 'rgba(0,0,0,0.45)';
 
         document.getElementById('collectionUniverseEyebrow').textContent = col.eyebrow || '';
         document.getElementById('collectionUniverseTitle').textContent = col.name;
         document.getElementById('collectionUniverseQuote').textContent = col.quote || '';
 
-        const universeGrid = document.getElementById('collectionUniverseGrid');
         const items = PRODUCTS.filter(p => p.collection === slug);
-        universeGrid.innerHTML = items.map(p => {
-    const priceUSD = (p.price * USD_RATE).toFixed(2);
-    const imageUrl = getImageUrl(p.image, p.localImage);
-    const categoryForCart = Array.isArray(p.category) ? p.category[0] : p.category;
-    const isOut = p.outOfStock === true;
+        const grid = document.getElementById('collectionUniverseGrid');
+        grid.innerHTML = items.map(p => {
+            const imgList = p.images && p.images.length
+                ? p.images.map(u => getImageUrl(u, p.localImage))
+                : [getImageUrl(p.image, p.localImage)];
+            const priceUSD = (p.price * USD_RATE).toFixed(2);
+            const isOut = p.outOfStock === true;
+            const cat = Array.isArray(p.category) ? p.category[0] : p.category;
+            
+            const buttonHtml = isOut
+                ? `<button class="btn-add disabled" disabled><i class="fas fa-ban"></i> Rupture de stock</button>`
+                : `<button class="btn-add" data-add-id="${p.id}" data-add-name="${p.name.replace(/"/g, '&quot;')}" data-add-price="${p.price}" data-add-category="${cat}"><i class="fas fa-plus"></i> Ajouter au panier</button>`;
+            
+            return `
+                <div class="product-card${isOut ? ' out-of-stock' : ''}">
+                    <div class="product-img${imgList.length > 1 ? ' has-carousel' : ''}">
+                        <img src="${imgList[0]}" alt="${p.name}" onerror="this.style.display='none';">
+                        ${isOut ? '<span class="badge-out-of-stock">Rupture de stock</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        ${p.subtitle ? `<div class="product-subtitle">${p.subtitle}</div>` : ''}
+                        <div class="product-price">${p.price.toFixed(2)} TND <small>(${priceUSD} USD)</small></div>
+                        ${p.stoneDesc ? `<details style="margin-top:8px;font-size:12.5px;color:var(--text-light);text-align:left;"><summary style="cursor:pointer;font-weight:500;">À propos de la pierre</summary><p style="margin:6px 0 0;">${p.stoneDesc}</p></details>` : ''}
+                        ${buttonHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
 
-    const badgesHtml = isOut ? `<span class="badge-out-of-stock">Rupture de stock</span>` : '';
-
-    const buttonHtml = isOut
-        ? `<button class="btn-add disabled" disabled><i class="fas fa-ban"></i> Rupture de stock</button>`
-        : `<button class="btn-add" data-add-id="${p.id}" data-add-name="${p.name.replace(/"/g, '&quot;')}" data-add-price="${p.price}" data-add-category="${categoryForCart}"><i class="fas fa-plus"></i> Ajouter au panier</button>`;
-
-    return `
-        <div class="product-card${isOut ? ' out-of-stock' : ''}">
-            <div class="product-img">
-                <img src="${imageUrl}" alt="${p.name}">
-                ${badgesHtml}
-            </div>
-            <div class="product-info">
-                <div class="product-name">${p.name}</div>
-                ${p.subtitle ? `<div class="model-subtitle">${p.subtitle}</div>` : ''}
-                <div class="product-price">${p.price.toFixed(2)} TND <small>(${priceUSD} USD)</small></div>
-                ${buttonHtml}
-            </div>
-        </div>
-    `;
-}).join('');
-
-        universe.style.display = 'flex';
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        initImageZoom();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeCollectionUniverse() {
         document.getElementById('section-collection-universe').style.display = 'none';
         showSection('accueil');
+    }
+
+    function showSection(sectionId) {
+        // On cache tout par défaut
+        document.getElementById('section-collection-universe').style.display = 'none';
+        document.getElementById('section-accueil').style.display = 'none';
+        document.getElementById('section-collections-gallery').style.display = 'none';
+        document.getElementById('section-boutique').style.display = 'none';
+        document.getElementById('section-personnalisation').style.display = 'none';
+
+        // On affiche la section demandée
+        if (sectionId === 'accueil') {
+            document.getElementById('section-accueil').style.display = 'block';
+            document.getElementById('section-collections-gallery').style.display = 'block';
+        } else if (sectionId === 'boutique') {
+            document.getElementById('section-boutique').style.display = 'block';
+            displayProducts(currentFilter);
+        } else if (sectionId === 'personnalisation') {
+            document.getElementById('section-personnalisation').style.display = 'block';
+        }
+    }
         document.getElementById('section-univers-tiles').style.display = 'block';
     }
 
@@ -3358,16 +3402,7 @@ function renderCollectionsGallery() {
             category: btn.dataset.addCategory
         });
     });
-   document.addEventListener('DOMContentLoaded', () => {
-    renderCollectionsGallery();
-     });
-  document.getElementById('collectionBackBtn').addEventListener('click', () => {
-    document.getElementById('section-collection-universe').style.display = 'none';
-    document.getElementById('section-accueil').style.display = '';
-    document.getElementById('section-collections-gallery').style.display = '';
-    document.getElementById('section-boutique').style.display = '';
-    document.getElementById('section-personnalisation').style.display = 'none';
-});
+   
     // ===== CARROUSEL MULTI-PHOTOS (Kaleido & co) =====
 // Transforme automatiquement toute carte produit qui a `images` en carrousel.
 (function () {
@@ -3439,10 +3474,41 @@ function renderCollectionsGallery() {
         dots.forEach((d, i) => d.classList.toggle('active', i === next));
     }, true);
 })();
+       // Initialisation globale
     document.addEventListener('DOMContentLoaded', () => {
-    renderCollectionsGallery();
-    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-        link.addEventListener('click', handleNavClick);
+        renderCollectionsGallery();
+        
+        // Navigation Desktop
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                if (section === 'collection-kaleido') {
+                    openCollectionUniverse('kaleido');
+                } else {
+                    showSection(section);
+                }
+            });
+        });
+
+        // Navigation Mobile
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                if (section === 'collection-kaleido') {
+                    openCollectionUniverse('kaleido');
+                } else {
+                    showSection(section);
+                }
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('overlay').classList.remove('active');
+            });
+        });
+
+        // Bouton retour de l'univers
+        const backBtn = document.getElementById('collectionBackBtn');
+        if (backBtn) backBtn.addEventListener('click', closeCollectionUniverse);
     });
 });
 </script>
