@@ -3210,28 +3210,9 @@ function renderCollectionsGallery() {
     if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
     if (overlayMenu) overlayMenu.addEventListener('click', closeMobileMenu);
     
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const section = link.dataset.section;
-            if (section === 'collection-kaleido') {
-                openCollectionUniverse('kaleido');
-                document.getElementById('mobileMenu').classList.remove('open');
-                document.getElementById('overlay').classList.remove('active');
-               return;
-             }       
-            showSection(section);
-            closeMobileMenu();
-        });
-    });
+   
     
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const section = link.dataset.section;
-            showSection(section);
-        });
-    });
+  
     
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3474,7 +3455,7 @@ function renderCollectionsGallery() {
         dots.forEach((d, i) => d.classList.toggle('active', i === next));
     }, true);
 })();
-       // Initialisation globale
+         // Initialisation globale
     document.addEventListener('DOMContentLoaded', () => {
         renderCollectionsGallery();
         
@@ -3510,7 +3491,6 @@ function renderCollectionsGallery() {
         const backBtn = document.getElementById('collectionBackBtn');
         if (backBtn) backBtn.addEventListener('click', closeCollectionUniverse);
     });
-});
 </script>
 <script src="univers.js?v=7"></script>
 <script src="wedding.js?v=4"></script>
