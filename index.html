@@ -3186,8 +3186,8 @@ function renderCollectionsGallery() {
         document.getElementById('orderSuccessModal').classList.add('active');
     }
 
-    // ============================================
-    // INITIALISATION
+      // ============================================
+    // INITIALISATION ET ÉVÉNEMENTS
     // ============================================
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -3210,9 +3210,22 @@ function renderCollectionsGallery() {
     if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
     if (overlayMenu) overlayMenu.addEventListener('click', closeMobileMenu);
     
-   
-    
-  
+    // Navigation (Desktop et Mobile)
+    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const section = link.dataset.section;
+            
+            if (section === 'collection-kaleido') {
+                openCollectionUniverse('kaleido');
+            } else {
+                showSection(section);
+            }
+            
+            // Fermer le menu mobile si ouvert
+            closeMobileMenu();
+        });
+    });
     
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3236,6 +3249,7 @@ function renderCollectionsGallery() {
         }
     });
     
+    // Modales Panier
     const cartModal = document.getElementById('cartModal');
     const openCartBtn = document.getElementById('openCartBtn');
     const closeCartBtn = document.getElementById('closeCartBtn');
@@ -3245,40 +3259,25 @@ function renderCollectionsGallery() {
     if (closeCartBtn) closeCartBtn.addEventListener('click', () => cartModal.classList.remove('open'));
     if (checkoutBtn) checkoutBtn.addEventListener('click', openOrderForm);
 
+    // Modale Formulaire
     const orderFormModal = document.getElementById('orderFormModal');
     const closeOrderFormBtn = document.getElementById('closeOrderFormBtn');
     const confirmSendOrderBtn = document.getElementById('confirmSendOrder');
     if (closeOrderFormBtn) closeOrderFormBtn.addEventListener('click', () => orderFormModal.classList.remove('active'));
-    if (orderFormModal) {
-        orderFormModal.addEventListener('click', (e) => {
-            if (e.target === orderFormModal) orderFormModal.classList.remove('active');
-        });
-    }
     if (confirmSendOrderBtn) confirmSendOrderBtn.addEventListener('click', submitOrderForm);
 
+    // Modale Succès
     const orderSuccessModal = document.getElementById('orderSuccessModal');
     const closeOrderSuccessBtn = document.getElementById('closeOrderSuccessBtn');
-    if (closeOrderSuccessBtn) {
-        closeOrderSuccessBtn.addEventListener('click', () => orderSuccessModal.classList.remove('active'));
-    }
-    if (orderSuccessModal) {
-        orderSuccessModal.addEventListener('click', (e) => {
-            if (e.target === orderSuccessModal) orderSuccessModal.classList.remove('active');
-        });
-    }
+    if (closeOrderSuccessBtn) closeOrderSuccessBtn.addEventListener('click', () => orderSuccessModal.classList.remove('active'));
     
-    
+    // Modale Personnalisation
     const customModal = document.getElementById('customModal');
     const closeModalBtn = document.querySelector('.close-modal');
     const confirmAddBtn = document.getElementById('confirmAddToCart');
     const customTextInput = document.getElementById('customText');
     
     if (closeModalBtn) closeModalBtn.addEventListener('click', () => customModal.classList.remove('active'));
-    if (customModal) {
-        customModal.addEventListener('click', (e) => {
-            if (e.target === customModal) customModal.classList.remove('active');
-        });
-    }
     if (customTextInput) customTextInput.addEventListener('input', updateFinalPrice);
     if (confirmAddBtn) confirmAddBtn.addEventListener('click', addCustomToCart);
     
@@ -3288,73 +3287,12 @@ function renderCollectionsGallery() {
             opt.classList.add('selected');
         });
     });
-    
-    displayProducts('all');
-    displayModels();
-    updateCartUI();
-    renderCollectionsGallery();
-    showSection('accueil');
 
+    // Bouton Retour Collection
     const collectionBackBtn = document.getElementById('collectionBackBtn');
     if (collectionBackBtn) collectionBackBtn.addEventListener('click', closeCollectionUniverse);
 
-    function initImageZoom() {
-        const containers = document.querySelectorAll('.product-img, .model-img');
-        
-        containers.forEach(container => {
-            const img = container.querySelector('img');
-            if (!img) return;
-
-            container.addEventListener('mousemove', function(e) {
-                const rect = this.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width;
-                const y = (e.clientY - rect.top) / rect.height;
-                
-                const moveX = (x - 0.5) * 30;
-                const moveY = (y - 0.5) * 30;
-                
-                img.style.transform = `scale(1.4) translate(${moveX}%, ${moveY}%)`;
-            });
-            
-            container.addEventListener('mouseleave', function() {
-                img.style.transform = 'scale(1) translate(0%, 0%)';
-            });
-            
-            container.addEventListener('touchmove', function(e) {
-                e.preventDefault();
-                const touch = e.touches[0];
-                const rect = this.getBoundingClientRect();
-                const x = (touch.clientX - rect.left) / rect.width;
-                const y = (touch.clientY - rect.top) / rect.height;
-                
-                const moveX = (x - 0.5) * 30;
-                const moveY = (y - 0.5) * 30;
-                
-                img.style.transform = `scale(1.5) translate(${moveX}%, ${moveY}%)`;
-            });
-            
-            container.addEventListener('touchend', function() {
-                img.style.transform = 'scale(1) translate(0%, 0%)';
-            });
-        });
-    }
-    
-    initImageZoom();
-    
-    const originalDisplayProducts = displayProducts;
-    window.displayProducts = function(category) {
-        originalDisplayProducts(category);
-        setTimeout(initImageZoom, 100);
-    };
-    displayProducts = window.displayProducts;
-    
-    const originalDisplayModels = displayModels;
-    window.displayModels = function() {
-        originalDisplayModels();
-        setTimeout(initImageZoom, 100);
-    };
-    displayModels = window.displayModels;
-
+    // Bouton Retour en haut
     const backBtn = document.getElementById('backToTopBtn');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 400) {
@@ -3367,10 +3305,27 @@ function renderCollectionsGallery() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // ============================================
-    // DÉLÉGATION D'ÉVÉNEMENT - Ajout au panier
-    // (Gère les apostrophes dans les noms sans casser le HTML)
-    // ============================================
+    // Zoom Images
+    function initImageZoom() {
+        const containers = document.querySelectorAll('.product-img, .model-img');
+        containers.forEach(container => {
+            const img = container.querySelector('img');
+            if (!img) return;
+            container.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const moveX = (x - 0.5) * 30;
+                const moveY = (y - 0.5) * 30;
+                img.style.transform = `scale(1.4) translate(${moveX}%, ${moveY}%)`;
+            });
+            container.addEventListener('mouseleave', function() {
+                img.style.transform = 'scale(1) translate(0%, 0%)';
+            });
+        });
+    }
+
+    // Délégation d'événement - Ajout au panier
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.btn-add[data-add-id]');
         if (!btn) return;
@@ -3383,113 +3338,83 @@ function renderCollectionsGallery() {
             category: btn.dataset.addCategory
         });
     });
-   
-    // ===== CARROUSEL MULTI-PHOTOS (Kaleido & co) =====
-// Transforme automatiquement toute carte produit qui a `images` en carrousel.
-(function () {
-    const style = document.createElement('style');
-    style.textContent = `
-        .product-img.has-carousel { position: relative; }
-        .carousel-track { position: relative; width: 100%; height: 100%; }
-        .carousel-track img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
-        .carousel-track img.active { opacity: 1; pointer-events: auto; }
-        .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.85); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #1A1A1A; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-        .carousel-arrow:hover { background: #fff; }
-        .carousel-arrow.prev { left: 8px; } .carousel-arrow.next { right: 8px; }
-        .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
-        .carousel-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: background .2s, transform .2s; }
-        .carousel-dots span.active { background: #fff; transform: scale(1.25); }
-    `;
-    document.head.appendChild(style);
 
-    // Remplacer l'image d'une carte par un carrousel si le produit a `images`
-    function upgradeCard(card) {
-        if (card.dataset.carouselDone) return;
-        const id = card.querySelector('[data-add-id]')?.dataset.addId;
-        const product = PRODUCTS.find(p => p.id === id);
-        if (!product || !product.images || product.images.length < 2) return;
-
-        const imgWrap = card.querySelector('.product-img');
-        if (!imgWrap) return;
-
-        const urls = product.images.map(u => getImageUrl(u, product.localImage));
-        const dots = urls.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" data-i="${i}"></span>`).join('');
-        const imgs = urls.map((u, i) => `<img src="${u}" alt="${product.name}" class="${i === 0 ? 'active' : ''}" data-i="${i}">`).join('');
-
-        imgWrap.classList.add('has-carousel');
-        imgWrap.innerHTML = `
-            <div class="carousel-track" data-current="0">${imgs}</div>
-            <button type="button" class="carousel-arrow prev">‹</button>
-            <button type="button" class="carousel-arrow next">›</button>
-            <div class="carousel-dots">${dots}</div>
+    // ===== CARROUSEL MULTI-PHOTOS =====
+    (function () {
+        const style = document.createElement('style');
+        style.textContent = `
+            .product-img.has-carousel { position: relative; }
+            .carousel-track { position: relative; width: 100%; height: 100%; }
+            .carousel-track img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+            .carousel-track img.active { opacity: 1; pointer-events: auto; }
+            .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.85); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #1A1A1A; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+            .carousel-arrow:hover { background: #fff; }
+            .carousel-arrow.prev { left: 8px; } .carousel-arrow.next { right: 8px; }
+            .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+            .carousel-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: background .2s, transform .2s; }
+            .carousel-dots span.active { background: #fff; transform: scale(1.25); }
         `;
-        card.dataset.carouselDone = '1';
-    }
+        document.head.appendChild(style);
 
-    // Observer : à chaque ajout de cartes dans le DOM, on tente l'upgrade
-    function scan() {
-        document.querySelectorAll('.product-card').forEach(upgradeCard);
-    }
-    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
-    document.addEventListener('DOMContentLoaded', scan);
+        function upgradeCard(card) {
+            if (card.dataset.carouselDone) return;
+            const id = card.querySelector('[data-add-id]')?.dataset.addId;
+            const product = PRODUCTS.find(p => p.id === id);
+            if (!product || !product.images || product.images.length < 2) return;
 
-    // Délégation des clics (flèches + points) sur tout le document
-    document.addEventListener('click', (e) => {
-        const card = e.target.closest('.product-img.has-carousel');
-        if (!card) return;
-        const track = card.querySelector('.carousel-track');
-        const imgs = track.querySelectorAll('img');
-        const dots = card.querySelectorAll('.carousel-dots span');
-        let cur = parseInt(track.dataset.current || '0', 10);
-        let next = null;
+            const imgWrap = card.querySelector('.product-img');
+            if (!imgWrap) return;
 
-        if (e.target.classList.contains('prev')) next = (cur - 1 + imgs.length) % imgs.length;
-        else if (e.target.classList.contains('next')) next = (cur + 1) % imgs.length;
-        else if (e.target.matches('.carousel-dots span')) next = parseInt(e.target.dataset.i, 10);
-        if (next === null) return;
+            const urls = product.images.map(u => getImageUrl(u, product.localImage));
+            const dots = urls.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" data-i="${i}"></span>`).join('');
+            const imgs = urls.map((u, i) => `<img src="${u}" alt="${product.name}" class="${i === 0 ? 'active' : ''}" data-i="${i}">`).join('');
 
-        e.preventDefault();
-        e.stopPropagation();
-        track.dataset.current = next;
-        imgs.forEach((img, i) => img.classList.toggle('active', i === next));
-        dots.forEach((d, i) => d.classList.toggle('active', i === next));
-    }, true);
-})();
-         // Initialisation globale
+            imgWrap.classList.add('has-carousel');
+            imgWrap.innerHTML = `
+                <div class="carousel-track" data-current="0">${imgs}</div>
+                <button type="button" class="carousel-arrow prev">‹</button>
+                <button type="button" class="carousel-arrow next">›</button>
+                <div class="carousel-dots">${dots}</div>
+            `;
+            card.dataset.carouselDone = '1';
+        }
+
+        function scan() {
+            document.querySelectorAll('.product-card').forEach(upgradeCard);
+        }
+        new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', scan);
+
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.product-img.has-carousel');
+            if (!card) return;
+            const track = card.querySelector('.carousel-track');
+            const imgs = track.querySelectorAll('img');
+            const dots = card.querySelectorAll('.carousel-dots span');
+            let cur = parseInt(track.dataset.current || '0', 10);
+            let next = null;
+
+            if (e.target.classList.contains('prev')) next = (cur - 1 + imgs.length) % imgs.length;
+            else if (e.target.classList.contains('next')) next = (cur + 1) % imgs.length;
+            else if (e.target.matches('.carousel-dots span')) next = parseInt(e.target.dataset.i, 10);
+            if (next === null) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            track.dataset.current = next;
+            imgs.forEach((img, i) => img.classList.toggle('active', i === next));
+            dots.forEach((d, i) => d.classList.toggle('active', i === next));
+        }, true);
+    })();
+
+    // Lancement de l'application
     document.addEventListener('DOMContentLoaded', () => {
         renderCollectionsGallery();
-        
-        // Navigation Desktop
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const section = link.dataset.section;
-                if (section === 'collection-kaleido') {
-                    openCollectionUniverse('kaleido');
-                } else {
-                    showSection(section);
-                }
-            });
-        });
-
-        // Navigation Mobile
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const section = link.dataset.section;
-                if (section === 'collection-kaleido') {
-                    openCollectionUniverse('kaleido');
-                } else {
-                    showSection(section);
-                }
-                document.getElementById('mobileMenu').classList.remove('open');
-                document.getElementById('overlay').classList.remove('active');
-            });
-        });
-
-        // Bouton retour de l'univers
-        const backBtn = document.getElementById('collectionBackBtn');
-        if (backBtn) backBtn.addEventListener('click', closeCollectionUniverse);
+        showSection('accueil');
+        displayProducts('all');
+        displayModels();
+        updateCartUI();
+        setTimeout(initImageZoom, 200);
     });
 </script>
 <script src="univers.js?v=7"></script>
