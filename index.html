@@ -1796,6 +1796,7 @@
         <div class="nav-links">
             <a href="#" class="nav-link" data-section="accueil">Accueil</a>
             <a href="#" class="nav-link" data-section="boutique">Boutique</a>
+            <a href="#" class="nav-link" data-section="collection-kaleido">Kaleido</a>
             <a href="#" class="nav-link" data-section="personnalisation">Personnalisation</a>
         </div>
         <button class="cart-icon" id="openCartBtn">
@@ -1810,6 +1811,7 @@
     <button class="close-menu" id="closeMenuBtn">&times;</button>
     <a href="#" class="mobile-nav-link" data-section="accueil">Accueil</a>
     <a href="#" class="mobile-nav-link" data-section="boutique">Boutique</a>
+    <a href="#" class="mobile-nav-link" data-section="collection-kaleido">Kaleido</a>
     <a href="#" class="mobile-nav-link" data-section="personnalisation">Personnalisation</a>
 </div>
 <div class="overlay" id="overlay"></div>
@@ -1870,7 +1872,11 @@
             <button class="filter-btn" data-category="chevillere">Chevillère</button>
             <button class="filter-btn" data-category="autres">Autres</button>
         </div>
-
+        <div id="kaleidoBanner" style="margin:0 0 28px; padding:20px 24px; border-radius:var(--radius-card); background:linear-gradient(120deg,#2f2b28,#5a5148); color:#fff; text-align:center;">
+            <p style="margin:0; font-size:12px; letter-spacing:.15em; text-transform:uppercase; opacity:.8;">Collection</p>
+            <h3 style="font-family:'Playfair Display',serif; font-weight:500; margin:6px 0 10px;">Kaleido — des pierres, pas des promesses</h3>
+            <button class="btn-add" style="background:transparent; border:1px solid #fff; color:#fff; width:auto; padding:10px 24px;" onclick="openCollectionUniverse('kaleido')">Découvrir Kaleido</button>
+       </div>
         <div class="products-grid" id="productsGrid"></div>
     </div>
 
@@ -2052,7 +2058,7 @@
     const SUPABASE_URL = "https://zshgffgllvbllqxrkhyl.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaGdmZmdsbHZibGxxeHJraHlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0ODc3OTQsImV4cCI6MjEwMjA2Mzc5NH0._nRd3D4syc0OikNoTCn6rdOtxL112ORbfphVsZG-s5s";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const SHIPPING_TUNISIA_TND = 7;
+    const SHIPPING_TUNISIA_TND = 8;
 
     // ===== CLOUDINARY =====
     const CLOUDINARY_BASE_URL = "https://res.cloudinary.com/dihmwqw3h/image/upload/f_auto,q_auto/";
@@ -2074,18 +2080,28 @@
     // ============================================
     // COLLECTIONS
     // ============================================
-    const COLLECTIONS = {
-        cross: {
-            slug: "cross",
-            name: "The Cross Collection",
-            eyebrow: "Nouvelle collection",
-            quote: "Porter la croix, ce n'est pas prouver sa foi, mais garder près de soi le symbole de Celui en qui l'on croit. La Cross Collection : des noms inspirés de ses promesses et vérités.",
-            tileImage: "cross/image-vignette.jpg",
-            backgroundVideo: "cross/video-cross.mp4",
-            backgroundImage: "cross/image-vignette.jpg",
-            overlayGradient: "linear-gradient(180deg, rgba(247,243,236,0.55) 0%, rgba(201,162,74,0.35) 45%, rgba(26,20,14,0.55) 100%)"
-        }
-    };
+    const COLLECTIONS = [
+    {
+        slug: "cross",
+        name: "The Cross Collection",
+        eyebrow: "Nouvelle collection",
+        quote: "Porter la croix, ce n'est pas prouver sa foi, mais garder près de soi le symbole de Celui en qui l'on croit. La Cross Collection : des noms inspirés de ses promesses et vérités.",
+        tileImage: "cross/image-vignette.jpg",
+        backgroundVideo: "cross/video-cross.mp4",
+        backgroundImage: "cross/image-vignette.jpg",
+        overlayGradient: "linear-gradient(180deg, rgba(247,243,236,0.55) 0%, rgba(201,162,74,0.35) 45%, rgba(26,20,14,0.55) 100%)"
+    },
+    {
+        slug: "kaleido",
+        name: "Kaleido",
+        eyebrow: "Collection",
+        quote: "La pierre ne se presse pas. Elle se forme, se patine, se révèle. Kaleido : des pièces minérales uniques, chacune avec sa texture et son histoire.",
+        tileImage: "https://i.imgur.com/1k6NwbJ.jpg",
+        backgroundVideo: "",
+        backgroundImage: "https://i.imgur.com/1k6NwbJ.jpg",
+        overlayGradient: "linear-gradient(180deg, rgba(40,45,50,0.55) 0%, rgba(120,110,100,0.35) 45%, rgba(20,18,16,0.65) 100%)"
+    }
+];
 
     // ============================================
     // LISTE DES PRODUITS BOUTIQUE
@@ -2189,6 +2205,20 @@
         { id: "cr-014", name: "The Refiner's Fire", category: ["collier-homme", "collier-femme"], collection: "cross", price: 12.80, image: "cross/the rifiner's fire.JPG", localImage: true, subtitle: "Collier en acier inoxydable",style: ["minimaliste", "stylish"] },
         { id: "cr-015", name: "Chosen", category: ["collier-homme", "collier-femme"], collection: "cross", price: 12.80, image: "cross/Worthy.JPG", localImage: true, subtitle: "Collier en acier inoxydable",style: ["minimaliste", "stylish"] },
 
+       // ===== THE KALEIDO COLLECTION =====
+{ id: "ka-001", name: "Améthyste 1 ", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 15.00, image: "https://i.imgur.com/1k6NwbJ.jpg", images: ["https://i.imgur.com/a/9A0NwQt#hReDcIM.jpg",, "https://i.imgur.com/a/9A0NwQt#vgolmtR.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Améthyste — quartz violet, traditionnellement associée à la clarté et à la sérénité.", style: ["minimaliste", "stylish"] },
+{ id: "ka-002", name: "Quartz Rose 2 ", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 14.00, image: "https://i.imgur.com/a/9A0NwQt#qocSqJP.jpg", images: ["https://i.imgur.com/a/9A0NwQt#ZPCy4iS.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Quartz rose — pierre douce, traditionnellement liée à l'amour et à la bienveillance.", style: ["minimaliste", "stylish"] },
+{ id: "ka-003", name: "Labradorite 3 ", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 16.00, image: "https://i.imgur.com/a/9A0NwQt#zEYd2YD.jpg", images: ["https://i.imgur.com/a/9A0NwQt#3N7NXxp.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Labradorite — pierre à reflets bleutés, traditionnellement associée à l'introspection.", style: ["stylish", "maximaliste"] },
+{ id: "ka-004", name: "Œil de Tigre 4", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 15.00, image: "https://i.imgur.com/a/9A0NwQt#MFqF3Vk.jpg", images: ["https://i.imgur.com/a/9A0NwQt#lSCTJf2.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Œil de tigre — pierre chatoyante, traditionnellement liée à la confiance et à l'ancrage.", style: ["stylish", "maximaliste"] },
+{ id: "ka-005", name: "Turquoise 5", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 16.00, image: "https://i.imgur.com/a/9A0NwQt#jHMRxKF.jpg", images: ["https://i.imgur.com/a/9A0NwQt#88gWbKu.jpg", "https://i.imgur.com/a/9A0NwQt#a1pnQkz.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Turquoise — pierre bleu-vert, traditionnellement associée à la protection et au voyage.", style: ["minimaliste", "stylish"] },
+{ id: "ka-006", name: "Jade 6", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#NqXuG2k.jpg", images: ["https://i.imgur.com/a/9A0NwQt#OQeXLl3.jpg", "https://i.imgur.com/a/9A0NwQt#7pix8dP.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+{ id: "ka-007", name: "Jade 7", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#qfdaiSv.jpg", images: ["https://i.imgur.com/a/9A0NwQt#A7HIDJC.jpg", "https://i.imgur.com/a/9A0NwQt#ka0kPRz.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+{ id: "ka-008", name: "Jade 8", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#6GpB1zO.jpg", images: ["https://i.imgur.com/a/9A0NwQt#3aykKoR.jpg", "https://i.imgur.com/a/9A0NwQt#qj3wqn4.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] }, { id: "ka-007", name: "Jade", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/REMPLACER6.jpg", images: ["https://i.imgur.com/REMPLACER6.jpg", "https://i.imgur.com/REMPLACER6B.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+{ id: "ka-009", name: "Jade 9", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#TyLiM6K.jpg", images: ["https://i.imgur.com/a/9A0NwQt#RRY4nNS.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+{ id: "ka-010", name: "Jade 10 ", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#Bbhzy5E.jpg", images: ["https://i.imgur.com/a/9A0NwQt#rashYtz.jpg", "https://i.imgur.com/a/9A0NwQt#IaCpgO1.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+{ id: "ka-011", name: "Jade 11", category: ["collier-homme", "collier-femme"], collection: "kaleido", price: 18.00, image: "https://i.imgur.com/a/9A0NwQt#NSezTv5.jpg", images: ["https://i.imgur.com/a/9A0NwQt#a6yBEUh.jpg", "https://i.imgur.com/a/9A0NwQt#2lu2iJv.jpg"], localImage: true, subtitle: "Pierre naturelle — chaque pièce est unique", stoneDesc: "Jade — pierre verte, traditionnellement liée à l'harmonie et à la sagesse.", style: ["minimaliste", "stylish"] },
+       
+        // Bracelets
         // Bracelets
         { id: "br-001", name: "La Foule", category: "bracelet", price: 4.50, image: "WhatsApp_Image_2026-01-24_at_06.46.51_2_vjrayl.jpg", outOfStock: true ,style: ["stylish", "maximaliste"] },
         { id: "br-002", name: "Ryu", category: "bracelet", price: 4.50, image: "WhatsApp_Image_2026-01-24_at_06.46.51_3_oe4tph.jpg" ,style: ["minimaliste", "stylish", "maximaliste"]},
@@ -2383,7 +2413,23 @@
         if (isLocal) return imageName;
         return CLOUDINARY_BASE_URL + imageName;
     }
-
+function renderCollectionsGallery() {
+    const grid = document.getElementById('collectionsGalleryGrid');
+    if (!grid) return;
+    grid.innerHTML = COLLECTIONS.map(col => `
+        <div class="collection-tile" data-collection="${col.slug}">
+            <img src="${col.tileImage}" alt="${col.name}"
+                 onerror="this.style.background='#e8e0d5';this.removeAttribute('src');">
+            <div class="collection-tile-caption">
+                <h3>${col.name}</h3>
+                <p>Découvrir la collection</p>
+            </div>
+        </div>
+    `).join('');
+    grid.querySelectorAll('.collection-tile').forEach(tile => {
+        tile.addEventListener('click', () => openCollectionUniverse(tile.dataset.collection));
+    });
+}
     // ============================================
     // PANIER
     // ============================================
@@ -2528,6 +2574,7 @@
             <div class="product-info">
                 <div class="product-name">${p.name}</div>
                 ${p.subtitle ? `<div class="product-subtitle">${p.subtitle}</div>` : ''}
+                ${p.stoneDesc ? `<details style="margin-top:8px;font-size:12.5px;color:var(--text-light);text-align:left;"><summary style="cursor:pointer;font-weight:500;">À propos de la pierre</summary><p style="margin:6px 0 0;">${p.stoneDesc}</p></details>` : ''}
                 <div class="product-price">${p.price.toFixed(2)} TND <small>(${priceUSD} USD)</small></div>
                 ${buttonHtml}
             </div>
@@ -2739,6 +2786,60 @@
             });
         });
     }
+    function openCollectionUniverse(slug) {
+    const col = COLLECTIONS.find(c => c.slug === slug);
+    if (!col) return;
+
+    document.getElementById('section-accueil').style.display = 'none';
+    document.getElementById('section-collections-gallery').style.display = 'none';
+    document.getElementById('section-boutique').style.display = 'none';
+    document.getElementById('section-personnalisation').style.display = 'none';
+
+    const universe = document.getElementById('section-collection-universe');
+    universe.style.display = 'flex';
+
+    const bg = document.getElementById('collectionUniverseBg');
+    if (col.backgroundVideo) {
+        bg.innerHTML = `<video autoplay muted loop playsinline><source src="${col.backgroundVideo}" type="video/mp4"></video>`;
+    } else {
+        bg.innerHTML = `<img src="${col.backgroundImage}" alt="${col.name}">`;
+    }
+    document.getElementById('collectionUniverseOverlay').style.background = col.overlayGradient || 'rgba(0,0,0,0.45)';
+
+    document.getElementById('collectionUniverseEyebrow').textContent = col.eyebrow || '';
+    document.getElementById('collectionUniverseTitle').textContent = col.name;
+    document.getElementById('collectionUniverseQuote').textContent = col.quote || '';
+
+    const items = PRODUCTS.filter(p => p.collection === slug);
+    const grid = document.getElementById('collectionUniverseGrid');
+    grid.innerHTML = items.map(p => {
+        const imageUrl = getImageUrl(p.image, p.localImage);
+        const priceUSD = (p.price * USD_RATE).toFixed(2);
+        const isOut = p.outOfStock === true;
+        const categoryForCart = Array.isArray(p.category) ? p.category[0] : p.category;
+        const buttonHtml = isOut
+            ? `<button class="btn-add disabled" disabled><i class="fas fa-ban"></i> Rupture de stock</button>`
+            : `<button class="btn-add" data-add-id="${p.id}" data-add-name="${p.name.replace(/"/g, '&quot;')}" data-add-price="${p.price}" data-add-category="${categoryForCart}"><i class="fas fa-plus"></i> Ajouter au panier</button>`;
+        return `
+            <div class="product-card${isOut ? ' out-of-stock' : ''}">
+                <div class="product-img">
+                    <img src="${imageUrl}" alt="${p.name}" onerror="this.style.display='none';">
+                    ${isOut ? '<span class="badge-out-of-stock">Rupture de stock</span>' : ''}
+                </div>
+                <div class="product-info">
+                    <div class="product-name">${p.name}</div>
+                    ${p.subtitle ? `<div class="product-subtitle">${p.subtitle}</div>` : ''}
+                    <div class="product-price">${p.price.toFixed(2)} TND <small>(${priceUSD} USD)</small></div>
+                    ${p.stoneDesc ? `<details style="margin-top:8px;font-size:12.5px;color:var(--text-light);text-align:left;"><summary style="cursor:pointer;font-weight:500;">À propos de la pierre</summary><p style="margin:6px 0 0;">${p.stoneDesc}</p></details>` : ''}
+                    ${buttonHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    attachAddToCartListeners();
+}
 
     // ============================================
     // UNIVERS DE COLLECTION (fond dynamique par collection)
@@ -2948,6 +3049,12 @@
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const section = link.dataset.section;
+            if (section === 'collection-kaleido') {
+                openCollectionUniverse('kaleido');
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('overlay').classList.remove('active');
+               return;
+             }       
             showSection(section);
             closeMobileMenu();
         });
@@ -3130,6 +3237,87 @@
             category: btn.dataset.addCategory
         });
     });
+   document.addEventListener('DOMContentLoaded', () => {
+    renderCollectionsGallery();
+     });
+  document.getElementById('collectionBackBtn').addEventListener('click', () => {
+    document.getElementById('section-collection-universe').style.display = 'none';
+    document.getElementById('section-accueil').style.display = '';
+    document.getElementById('section-collections-gallery').style.display = '';
+    document.getElementById('section-boutique').style.display = '';
+    document.getElementById('section-personnalisation').style.display = 'none';
+});
+    // ===== CARROUSEL MULTI-PHOTOS (Kaleido & co) =====
+// Transforme automatiquement toute carte produit qui a `images` en carrousel.
+(function () {
+    const style = document.createElement('style');
+    style.textContent = `
+        .product-img.has-carousel { position: relative; }
+        .carousel-track { position: relative; width: 100%; height: 100%; }
+        .carousel-track img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+        .carousel-track img.active { opacity: 1; pointer-events: auto; }
+        .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.85); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #1A1A1A; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        .carousel-arrow:hover { background: #fff; }
+        .carousel-arrow.prev { left: 8px; } .carousel-arrow.next { right: 8px; }
+        .carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+        .carousel-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: background .2s, transform .2s; }
+        .carousel-dots span.active { background: #fff; transform: scale(1.25); }
+    `;
+    document.head.appendChild(style);
+
+    // Remplacer l'image d'une carte par un carrousel si le produit a `images`
+    function upgradeCard(card) {
+        if (card.dataset.carouselDone) return;
+        const id = card.querySelector('[data-add-id]')?.dataset.addId;
+        const product = PRODUCTS.find(p => p.id === id);
+        if (!product || !product.images || product.images.length < 2) return;
+
+        const imgWrap = card.querySelector('.product-img');
+        if (!imgWrap) return;
+
+        const urls = product.images.map(u => getImageUrl(u, product.localImage));
+        const dots = urls.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" data-i="${i}"></span>`).join('');
+        const imgs = urls.map((u, i) => `<img src="${u}" alt="${product.name}" class="${i === 0 ? 'active' : ''}" data-i="${i}">`).join('');
+
+        imgWrap.classList.add('has-carousel');
+        imgWrap.innerHTML = `
+            <div class="carousel-track" data-current="0">${imgs}</div>
+            <button type="button" class="carousel-arrow prev">‹</button>
+            <button type="button" class="carousel-arrow next">›</button>
+            <div class="carousel-dots">${dots}</div>
+        `;
+        card.dataset.carouselDone = '1';
+    }
+
+    // Observer : à chaque ajout de cartes dans le DOM, on tente l'upgrade
+    function scan() {
+        document.querySelectorAll('.product-card').forEach(upgradeCard);
+    }
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', scan);
+
+    // Délégation des clics (flèches + points) sur tout le document
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.product-img.has-carousel');
+        if (!card) return;
+        const track = card.querySelector('.carousel-track');
+        const imgs = track.querySelectorAll('img');
+        const dots = card.querySelectorAll('.carousel-dots span');
+        let cur = parseInt(track.dataset.current || '0', 10);
+        let next = null;
+
+        if (e.target.classList.contains('prev')) next = (cur - 1 + imgs.length) % imgs.length;
+        else if (e.target.classList.contains('next')) next = (cur + 1) % imgs.length;
+        else if (e.target.matches('.carousel-dots span')) next = parseInt(e.target.dataset.i, 10);
+        if (next === null) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        track.dataset.current = next;
+        imgs.forEach((img, i) => img.classList.toggle('active', i === next));
+        dots.forEach((d, i) => d.classList.toggle('active', i === next));
+    }, true);
+})();
 </script>
 <script src="univers.js?v=7"></script>
 <script src="wedding.js?v=4"></script>
