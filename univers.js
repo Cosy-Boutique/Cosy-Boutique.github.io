@@ -80,7 +80,7 @@
     };
 
     const ESSENTIAL_IDS = [];
-   window.COSY_CFG = { UNIVERS: UNIVERS, STYLES: STYLES };
+  
 
     const MIXED_IDS = [
          'br-001','br-002','br-003','br-004','br-008','br-010','br-011','br-042','br-043',
@@ -389,7 +389,7 @@
         ];
 
         const normalItems = ESSENTIAL_IDS.map(function (id) { return PRODUCTS.find(function (p) { return p.id === id; }); }).filter(Boolean);
-       const items = (window.COSY_ESSENTIALS && window.COSY_ESSENTIALS.length) ? window.COSY_ESSENTIALS : normalItems.concat(EXCLUSIVE_ESSENTIALS);
+        const items = normalItems.concat(EXCLUSIVE_ESSENTIALS);
         window.__essAll = items;
         
         if (!items.length) return '';
