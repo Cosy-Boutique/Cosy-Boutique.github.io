@@ -6,56 +6,28 @@
 <title>Cosy Boutique — Espace Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
     :root {
         --white-pure: #FFFFFF;
-        --white-soft: #FAF8F6;
+        --white-soft: #FAFAFA;
         --pink-soft: #D4A5A5;
         --pink-dark: #c49494;
         --pink-pale: #F5E9E6;
         --green-soft: #A8C4A0;
-        --green-dark: #7fa375;
-        --gold-bead: #C9A24A;
         --text-dark: #1A1A1A;
         --text-light: #8A8A8A;
         --border-light: #EEEEEE;
-        --card-bg: #FFFFFF;
-        --page-bg: var(--white-soft);
         --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
         --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
         --radius-card: 16px;
         --radius-btn: 40px;
-        --status-nouvelle-bg: #FDECEC; --status-nouvelle-fg: #c0392b;
-        --status-en_cours-bg: #FEF6E0; --status-en_cours-fg: #b8860b;
-        --status-validee-bg: #E6F4EA; --status-validee-fg: #2e7d32;
-        --status-livree-bg: #E8EAF6; --status-livree-fg: #3949ab;
     }
-
-    [data-theme="dark"] {
-        --white-pure: #23201E;
-        --white-soft: #1A1817;
-        --pink-pale: #3A2C2C;
-        --text-dark: #F2EEEA;
-        --text-light: #A69C97;
-        --border-light: #33302E;
-        --card-bg: #23201E;
-        --page-bg: #17151400;
-        --shadow-sm: 0 4px 14px rgba(0,0,0,0.35);
-        --shadow-md: 0 10px 28px rgba(0,0,0,0.5);
-        --status-nouvelle-bg: #3a2222; --status-nouvelle-fg: #ef8888;
-        --status-en_cours-bg: #3a3220; --status-en_cours-fg: #e0bb5c;
-        --status-validee-bg: #223a29; --status-validee-fg: #7fce93;
-        --status-livree-bg: #232a3a; --status-livree-fg: #93a4e0;
-    }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
         font-family: 'Inter', sans-serif;
         background: var(--white-soft);
         color: var(--text-dark);
         min-height: 100vh;
-        transition: background 0.25s, color 0.25s;
     }
 
     /* ===== LOGIN ===== */
@@ -67,7 +39,7 @@
         padding: 20px;
     }
     .login-box {
-        background: var(--card-bg);
+        background: white;
         padding: 40px 32px;
         border-radius: var(--radius-card);
         box-shadow: var(--shadow-md);
@@ -75,23 +47,10 @@
         width: 100%;
         text-align: center;
     }
-    .login-logo {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 16px;
-        border-radius: 50%;
-        background: var(--pink-pale);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--pink-dark);
-        font-size: 20px;
-    }
     .login-box h1 {
         font-family: 'Playfair Display', serif;
         font-size: 24px;
         margin-bottom: 6px;
-        color: var(--text-dark);
     }
     .login-box p {
         color: var(--text-light);
@@ -106,8 +65,6 @@
         margin-bottom: 12px;
         font-size: 14px;
         font-family: inherit;
-        background: var(--white-soft);
-        color: var(--text-dark);
     }
     .login-box input:focus { outline: 2px solid var(--pink-soft); }
     .login-box button {
@@ -134,354 +91,129 @@
     /* ===== DASHBOARD ===== */
     #dashboard { display: none; }
     header {
-        background: var(--card-bg);
-        padding: 16px 24px;
+        background: white;
+        padding: 18px 24px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
         border-bottom: 1px solid var(--border-light);
         position: sticky;
         top: 0;
-        z-index: 20;
-        flex-wrap: wrap;
-    }
-    .header-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .header-logo {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--pink-pale);
-        color: var(--pink-dark);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-        flex-shrink: 0;
+        z-index: 10;
     }
     header h1 {
         font-family: 'Playfair Display', serif;
-        font-size: 18px;
-        line-height: 1.2;
+        font-size: 20px;
     }
-    header h1 span {
-        display: block;
-        font-family: 'Inter', sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--text-light);
-        margin-top: 1px;
-    }
-
-    .search-box {
-        position: relative;
-        flex: 1;
-        min-width: 180px;
-        max-width: 320px;
-    }
-    .search-box i {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-light);
-        font-size: 13px;
-    }
-    .search-box input {
-        width: 100%;
-        padding: 9px 12px 9px 34px;
-        border-radius: 20px;
-        border: 1px solid var(--border-light);
-        font-family: inherit;
-        font-size: 13px;
-        background: var(--white-soft);
-        color: var(--text-dark);
-    }
-    .search-box input:focus { outline: 2px solid var(--pink-soft); }
-
     .header-right {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 14px;
         font-size: 13px;
         color: var(--text-light);
     }
-    .icon-btn {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid var(--border-light);
-        background: var(--card-bg);
-        color: var(--text-dark);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        font-size: 13px;
-        flex-shrink: 0;
-    }
-    .icon-btn:hover { background: var(--white-soft); }
     .country-pill {
         background: var(--pink-pale);
         color: var(--pink-dark);
-        padding: 6px 14px;
+        padding: 5px 14px;
         border-radius: 20px;
         font-weight: 600;
         font-size: 12px;
-        white-space: nowrap;
     }
     #logoutBtn {
         background: none;
         border: 1px solid var(--border-light);
-        padding: 8px 16px;
+        padding: 7px 16px;
         border-radius: 20px;
         cursor: pointer;
         font-size: 12.5px;
         font-family: inherit;
         color: var(--text-dark);
-        display: flex;
-        align-items: center;
-        gap: 6px;
     }
     #logoutBtn:hover { background: var(--white-soft); }
 
     main {
-        max-width: 960px;
+        max-width: 900px;
         margin: 0 auto;
         padding: 24px 16px 60px;
     }
 
-    /* ===== STATS ===== */
     .stats-row {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-    .stat-card {
-        background: var(--card-bg);
-        border-radius: var(--radius-card);
-        padding: 16px 14px;
-        box-shadow: var(--shadow-sm);
         display: flex;
-        align-items: center;
         gap: 12px;
-    }
-    .stat-card .stat-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 15px;
-        flex-shrink: 0;
-    }
-    .stat-card:nth-child(1) .stat-icon { background: var(--pink-pale); color: var(--pink-dark); }
-    .stat-card:nth-child(2) .stat-icon { background: var(--status-nouvelle-bg); color: var(--status-nouvelle-fg); }
-    .stat-card:nth-child(3) .stat-icon { background: var(--status-en_cours-bg); color: var(--status-en_cours-fg); }
-    .stat-card:nth-child(4) .stat-icon { background: var(--status-validee-bg); color: var(--status-validee-fg); }
-    .stat-card .num { font-size: 19px; font-weight: 700; line-height: 1.1; }
-    .stat-card .label { font-size: 11px; color: var(--text-light); margin-top: 2px; }
-
-    /* ===== MINI CHART ===== */
-    .chart-card {
-        background: var(--card-bg);
-        border-radius: var(--radius-card);
-        padding: 18px 20px 14px;
-        box-shadow: var(--shadow-sm);
         margin-bottom: 24px;
-    }
-    .chart-card-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 14px;
-    }
-    .chart-card-head h2 {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--text-dark);
-    }
-    .chart-card-head span {
-        font-size: 11px;
-        color: var(--text-light);
-    }
-    .chart-bars {
-        display: flex;
-        align-items: flex-end;
-        gap: 10px;
-        height: 70px;
-    }
-    .chart-bar-col {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-end;
-        height: 100%;
-        gap: 6px;
-    }
-    .chart-bar {
-        width: 100%;
-        max-width: 26px;
-        border-radius: 6px 6px 3px 3px;
-        background: var(--pink-pale);
-        min-height: 4px;
-        transition: height 0.3s;
-        position: relative;
-    }
-    .chart-bar.has-orders { background: var(--pink-soft); }
-    .chart-bar-label {
-        font-size: 10px;
-        color: var(--text-light);
-    }
-
-    /* ===== TOOLBAR ===== */
-    .toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 14px;
         flex-wrap: wrap;
     }
+    .stat-card {
+        background: white;
+        border-radius: var(--radius-card);
+        padding: 16px 20px;
+        flex: 1;
+        min-width: 120px;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+    }
+    .stat-card .num { font-size: 22px; font-weight: 700; color: var(--pink-dark); }
+    .stat-card .label { font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+
     .filter-tabs {
         display: flex;
         gap: 8px;
+        margin-bottom: 18px;
         flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 8px 14px;
+        padding: 8px 16px;
         border-radius: 20px;
         border: 1px solid var(--border-light);
-        background: var(--card-bg);
+        background: white;
         font-size: 12.5px;
         font-family: inherit;
         cursor: pointer;
         color: var(--text-light);
-        display: flex;
-        align-items: center;
-        gap: 6px;
     }
     .filter-tab.active {
         background: var(--pink-soft);
         color: white;
         border-color: var(--pink-soft);
     }
-    .sort-select {
-        padding: 8px 14px;
-        border-radius: 20px;
-        border: 1px solid var(--border-light);
-        background: var(--card-bg);
-        color: var(--text-dark);
-        font-family: inherit;
-        font-size: 12.5px;
-        cursor: pointer;
-    }
 
-    /* ===== BULK ACTION BAR ===== */
-    .bulk-bar {
-        display: none;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        background: var(--text-dark);
-        color: var(--white-pure);
-        padding: 10px 16px;
-        border-radius: 14px;
-        margin-bottom: 14px;
-        font-size: 12.5px;
-        flex-wrap: wrap;
-    }
-    .bulk-bar.show { display: flex; }
-    .bulk-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .bulk-bar button {
-        background: rgba(255,255,255,0.12);
-        color: white;
-        border: none;
-        padding: 7px 12px;
-        border-radius: 16px;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: inherit;
-    }
-    .bulk-bar button:hover { background: rgba(255,255,255,0.22); }
-    .bulk-bar .clear-selection { background: none; text-decoration: underline; padding: 7px 4px; }
-
-    /* ===== ORDER CARD ===== */
     .order-card {
-        background: var(--card-bg);
+        background: white;
         border-radius: var(--radius-card);
-        padding: 16px 18px;
-        margin-bottom: 12px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
         box-shadow: var(--shadow-sm);
-        display: flex;
-        gap: 12px;
-        transition: box-shadow 0.2s;
     }
-    .order-card.selected { box-shadow: 0 0 0 2px var(--pink-soft), var(--shadow-sm); }
-    .order-checkbox {
-        margin-top: 4px;
-        width: 17px;
-        height: 17px;
-        accent-color: var(--pink-soft);
-        cursor: pointer;
-        flex-shrink: 0;
-    }
-    .order-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: var(--pink-pale);
-        color: var(--pink-dark);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 14px;
-        flex-shrink: 0;
-    }
-    .order-body { flex: 1; min-width: 0; }
     .order-top {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 10px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
         flex-wrap: wrap;
     }
-    .order-customer { font-weight: 600; font-size: 14.5px; }
-    .order-date { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .order-customer { font-weight: 600; font-size: 15px; }
+    .order-date { font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
     .status-badge {
         padding: 5px 12px;
         border-radius: 20px;
         font-size: 11px;
         font-weight: 600;
         white-space: nowrap;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
     }
-    .status-nouvelle { background: var(--status-nouvelle-bg); color: var(--status-nouvelle-fg); }
-    .status-en_cours { background: var(--status-en_cours-bg); color: var(--status-en_cours-fg); }
-    .status-validee { background: var(--status-validee-bg); color: var(--status-validee-fg); }
-    .status-livree { background: var(--status-livree-bg); color: var(--status-livree-fg); }
+    .status-nouvelle { background: #FDECEC; color: #c0392b; }
+    .status-en_cours { background: #FEF6E0; color: #b8860b; }
+    .status-validee { background: #E6F4EA; color: #2e7d32; }
+    .status-livree { background: #E8EAF6; color: #3949ab; }
 
     .order-details {
-        font-size: 12.5px;
+        font-size: 13px;
         color: var(--text-dark);
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin-bottom: 10px;
+        line-height: 1.7;
+        margin-bottom: 12px;
     }
-    .order-details div { display: flex; align-items: baseline; gap: 7px; }
-    .order-details i { color: var(--text-light); width: 13px; font-size: 11px; }
+    .order-details b { color: var(--text-light); font-weight: 500; }
     .order-items {
         background: var(--white-soft);
         border-radius: 10px;
@@ -490,11 +222,6 @@
         margin-bottom: 12px;
     }
     .order-items div { padding: 2px 0; }
-    .item-category {
-        color: var(--pink-dark);
-        font-weight: 600;
-        font-size: 11.5px;
-    }
     .order-subtotal { font-weight: 600; margin-top: 6px; }
 
     .order-actions {
@@ -509,8 +236,6 @@
         border: 1px solid var(--border-light);
         font-family: inherit;
         font-size: 12.5px;
-        background: var(--card-bg);
-        color: var(--text-dark);
     }
     .btn-confirm-wa {
         background: var(--green-soft);
@@ -522,19 +247,13 @@
         font-weight: 600;
         cursor: pointer;
         font-family: inherit;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
     }
     .btn-confirm-wa:hover { opacity: 0.9; }
-    .btn-ready-wa { background: var(--gold-bead); }
+    .btn-ready-wa { background: var(--gold-bead, #C9A24A); }
     .already-sent {
         font-size: 12px;
         color: var(--text-light);
         font-style: italic;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
     }
 
     .empty-state {
@@ -543,17 +262,52 @@
         color: var(--text-light);
         font-size: 14px;
     }
-    .empty-state i {
-        font-size: 30px;
-        color: var(--pink-pale);
-        margin-bottom: 12px;
-        display: block;
-    }
+/* ===== EXTENSION CATALOGUE ===== */
+main{max-width:1100px}
+.cx-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--border-light);padding-bottom:12px}
+.cx-tab{padding:9px 18px;border-radius:20px;border:1px solid var(--border-light);background:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-light)}
+.cx-tab.active{background:var(--text-dark);border-color:var(--text-dark);color:#fff}
+.cx-pane{display:none}.cx-pane.active{display:block}
+.cx-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cx-bar input,.cx-bar select{padding:10px 12px;border:1px solid var(--border-light);border-radius:10px;font:inherit;font-size:13px;background:#fff}
+.cx-bar input[type=search],.cx-bar input[type=text]{flex:1;min-width:160px}
+.cx-btn{padding:10px 18px;border-radius:20px;border:1px solid var(--border-light);background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cx-btn.primary{background:var(--pink-soft);border-color:var(--pink-soft);color:#fff}.cx-btn.primary:hover{background:var(--pink-dark)}
+.cx-btn.danger{color:#c0392b;border-color:#f0c5c0}.cx-btn:disabled{opacity:.5;cursor:wait}
+.cx-btn.sm{padding:6px 12px;font-size:12px}
+.cx-count{font-size:12px;color:var(--text-light);margin-bottom:10px}
+.cx-row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
+.cx-row.off{opacity:.55}
+.cx-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--pink-pale);flex:none}
+.cx-main{flex:1;min-width:0}.cx-main b{display:block;font-size:14px}.cx-main small{display:block;color:var(--text-light);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-price{font-weight:600;font-size:14px;white-space:nowrap}
+.cx-badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;background:#f1f1f1;color:#777}
+.cx-badge.ok{background:#E6F4EA;color:#2e7d32}.cx-badge.low{background:#FEF6E0;color:#b8860b}.cx-badge.out{background:#FDECEC;color:#c0392b}
+.cx-card{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.cx-card h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px}.cx-card>p{font-size:12.5px;color:var(--text-light);margin-bottom:14px}
+.cx-stk{width:84px;padding:8px;border:1px solid var(--border-light);border-radius:8px;font:inherit;text-align:center}
+.cx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.cx-modal{background:#fff;border-radius:18px;width:100%;max-width:640px;box-shadow:var(--shadow-md)}
+.cx-head,.cx-foot{display:flex;align-items:center;gap:8px;padding:16px 20px}.cx-head{justify-content:space-between;border-bottom:1px solid var(--border-light)}
+.cx-head h3{font-family:'Playfair Display',serif;font-size:19px}.cx-x{background:none;border:0;font-size:26px;cursor:pointer;color:var(--text-light)}
+.cx-foot{border-top:1px solid var(--border-light);position:sticky;bottom:0;background:#fff;border-radius:0 0 18px 18px}
+.cx-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cx-f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:500}.cx-f.full{grid-column:1/-1}
+.cx-f input[type=text],.cx-f input[type=number],.cx-f select,.cx-f textarea{padding:10px 12px;border:1px solid var(--border-light);border-radius:10px;font:inherit;font-size:14px;font-weight:400}
+.cx-f textarea{min-height:70px;resize:vertical}.cx-f textarea.json{font-family:monospace;font-size:12px;min-height:110px}
+.cx-f small{font-weight:400;color:var(--text-light);font-size:11.5px}
+.cx-checks{display:flex;gap:6px 14px;flex-wrap:wrap}.cx-checks label,.cx-chk{display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px}
+.cx-imgs{display:flex;gap:10px;flex-wrap:wrap}
+.cx-img{width:92px;position:relative;border:1px solid var(--border-light);border-radius:10px;padding:4px;text-align:center;font-size:11px}
+.cx-img img{width:100%;height:84px;object-fit:cover;border-radius:7px;display:block}
+.cx-img .b{display:flex;justify-content:center;gap:2px;margin-top:3px}.cx-img .b button{border:0;background:#f4f4f4;border-radius:5px;padding:2px 7px;cursor:pointer;font-size:12px}
+.cx-img em{position:absolute;top:6px;left:6px;background:var(--text-dark);color:#fff;font-style:normal;border-radius:10px;padding:1px 7px;font-size:10px}
+.cx-up{display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed var(--pink-soft);border-radius:10px;min-width:92px;min-height:60px;padding:0 12px;cursor:pointer;color:var(--pink-dark);font-weight:600;font-size:12px}
+.cx-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:#fff;padding:11px 22px;border-radius:30px;z-index:300;font-size:13px}.cx-toast.err{background:#c0392b}
+.cx-log{background:#1a1a1a;color:#cfe8cf;font:12px/1.6 monospace;border-radius:10px;padding:12px;max-height:260px;overflow:auto;white-space:pre-wrap;margin-top:12px}
+.cx-ord{display:flex;gap:4px}
+@media(max-width:640px){.cx-body{grid-template-columns:1fr}.cx-row{flex-wrap:wrap}.cx-price{order:3}}
 
-    @media (max-width: 640px) {
-        .stats-row { grid-template-columns: repeat(2, 1fr); }
-        .search-box { order: 3; max-width: none; flex-basis: 100%; }
-    }
 </style>
 </head>
 <body>
@@ -561,7 +315,6 @@
 <!-- ÉCRAN DE CONNEXION -->
 <div id="loginScreen">
     <div class="login-box">
-        <div class="login-logo"><i class="fas fa-gem"></i></div>
         <h1>Cosy Boutique</h1>
         <p>Espace admin — connecte-toi pour voir tes commandes</p>
         <input type="email" id="loginEmail" placeholder="Email">
@@ -574,58 +327,41 @@
 <!-- TABLEAU DE BORD -->
 <div id="dashboard">
     <header>
-        <div class="header-left">
-            <div class="header-logo"><i class="fas fa-gem"></i></div>
-            <h1>Cosy Boutique<span>Commandes</span></h1>
-        </div>
-        <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Chercher par nom ou téléphone...">
-        </div>
+        <h1>Cosy Boutique — Admin</h1>
         <div class="header-right">
             <span class="country-pill" id="countryPill">—</span>
-            <button class="icon-btn" id="themeToggleBtn" title="Changer de thème"><i class="fas fa-moon"></i></button>
-            <button id="logoutBtn"><i class="fas fa-arrow-right-from-bracket"></i> Déconnexion</button>
+            <button id="logoutBtn">Déconnexion</button>
         </div>
     </header>
     <main>
+        <div id="cxRoot">
+        <div class="cx-tabs" id="cxTabs">
+            <button class="cx-tab active" data-tab="orders">Commandes</button>
+            <button class="cx-tab" data-tab="products">Produits</button>
+            <button class="cx-tab" data-tab="cats">Catégories</button>
+            <button class="cx-tab" data-tab="cols">Collections</button>
+            <button class="cx-tab" data-tab="stock">Stocks</button>
+            <button class="cx-tab" data-tab="home">Accueil</button>
+            <button class="cx-tab" data-tab="tools">Import</button>
+        </div>
+        <section class="cx-pane active" id="pane-orders">
         <div class="stats-row" id="statsRow"></div>
-
-        <div class="chart-card">
-            <div class="chart-card-head">
-                <h2>Commandes des 7 derniers jours</h2>
-                <span id="chartTotal"></span>
-            </div>
-            <div class="chart-bars" id="chartBars"></div>
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-status="all">Toutes</button>
+            <button class="filter-tab" data-status="nouvelle">Nouvelles</button>
+            <button class="filter-tab" data-status="en_cours">En cours</button>
+            <button class="filter-tab" data-status="validee">Validées</button>
+            <button class="filter-tab" data-status="livree">Livrées</button>
         </div>
-
-        <div class="bulk-bar" id="bulkBar">
-            <span id="bulkCount">0 sélectionnée(s)</span>
-            <div class="bulk-bar-actions">
-                <button onclick="bulkUpdateStatus('en_cours')"><i class="fas fa-hourglass-half"></i> En cours</button>
-                <button onclick="bulkUpdateStatus('validee')"><i class="fas fa-box"></i> Prête</button>
-                <button onclick="bulkUpdateStatus('livree')"><i class="fas fa-circle-check"></i> Livrée</button>
-                <button class="clear-selection" onclick="clearSelection()">Tout désélectionner</button>
-            </div>
-        </div>
-
-        <div class="toolbar">
-            <div class="filter-tabs" id="filterTabs">
-                <button class="filter-tab active" data-status="all"><i class="fas fa-layer-group"></i> Toutes</button>
-                <button class="filter-tab" data-status="nouvelle"><i class="fas fa-circle-plus"></i> Nouvelles</button>
-                <button class="filter-tab" data-status="en_cours"><i class="fas fa-hourglass-half"></i> En cours</button>
-                <button class="filter-tab" data-status="validee"><i class="fas fa-box"></i> Prêtes</button>
-                <button class="filter-tab" data-status="livree"><i class="fas fa-circle-check"></i> Livrées</button>
-            </div>
-            <select class="sort-select" id="sortSelect">
-                <option value="date_desc">Plus récentes</option>
-                <option value="date_asc">Plus anciennes</option>
-                <option value="amount_desc">Montant décroissant</option>
-                <option value="amount_asc">Montant croissant</option>
-            </select>
-        </div>
-
         <div id="ordersList"></div>
+        </section>
+        <section class="cx-pane" id="pane-products"></section>
+        <section class="cx-pane" id="pane-cats"></section>
+        <section class="cx-pane" id="pane-cols"></section>
+        <section class="cx-pane" id="pane-stock"></section>
+        <section class="cx-pane" id="pane-home"></section>
+        <section class="cx-pane" id="pane-tools"></section>
+        </div>
     </main>
 </div>
 
@@ -637,41 +373,19 @@
 
     let currentOrders = [];
     let currentFilter = 'all';
-    let currentSort = 'date_desc';
-    let searchQuery = '';
     let adminCountry = null;
-    let selectedIds = new Set();
 
     const STATUS_LABELS = {
-        nouvelle: '<i class="fas fa-circle-plus"></i> Nouvelle',
-        en_cours: '<i class="fas fa-hourglass-half"></i> En cours',
-        validee: '<i class="fas fa-box"></i> Prête',
-        livree: '<i class="fas fa-circle-check"></i> Livrée'
+        nouvelle: "🆕 Nouvelle",
+        en_cours: "⏳ En cours",
+        validee: "✅ Validée",
+        livree: "📦 Livrée"
     };
 
     const COUNTRY_LABELS = {
         tunisia: "🇹🇳 Tunisie",
         kinshasa: "🇨🇩 Kinshasa"
     };
-
-    // ============================================
-    // THÈME (clair / sombre)
-    // ============================================
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        document.getElementById('themeToggleBtn').innerHTML = theme === 'dark'
-            ? '<i class="fas fa-sun"></i>'
-            : '<i class="fas fa-moon"></i>';
-        localStorage.setItem('cosyAdminTheme', theme);
-    }
-    (function initTheme() {
-        const saved = localStorage.getItem('cosyAdminTheme') || 'light';
-        applyTheme(saved);
-    })();
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
 
     // ============================================
     // CONNEXION
@@ -709,6 +423,7 @@
     // DASHBOARD
     // ============================================
     async function initDashboard() {
+        // Récupère le pays de l'admin connecté
         const { data: { user } } = await supabaseClient.auth.getUser();
         if (!user) return;
 
@@ -730,6 +445,7 @@
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('dashboard').style.display = 'block';
 
+        if (window.initCatalog) window.initCatalog();
         await loadOrders();
     }
 
@@ -745,7 +461,6 @@
         }
         currentOrders = data || [];
         renderStats();
-        renderChart();
         renderOrders();
     }
 
@@ -754,99 +469,21 @@
         currentOrders.forEach(o => { if (counts[o.status] !== undefined) counts[o.status]++; });
 
         document.getElementById('statsRow').innerHTML = `
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
-                <div><div class="num">${currentOrders.length}</div><div class="label">Total</div></div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-circle-plus"></i></div>
-                <div><div class="num">${counts.nouvelle}</div><div class="label">Nouvelles</div></div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
-                <div><div class="num">${counts.en_cours}</div><div class="label">En cours</div></div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-box"></i></div>
-                <div><div class="num">${counts.validee}</div><div class="label">Prêtes</div></div>
-            </div>
+            <div class="stat-card"><div class="num">${currentOrders.length}</div><div class="label">Total</div></div>
+            <div class="stat-card"><div class="num">${counts.nouvelle}</div><div class="label">Nouvelles</div></div>
+            <div class="stat-card"><div class="num">${counts.en_cours}</div><div class="label">En cours</div></div>
+            <div class="stat-card"><div class="num">${counts.validee}</div><div class="label">Validées</div></div>
         `;
-    }
-
-    // ============================================
-    // MINI GRAPHIQUE — 7 DERNIERS JOURS
-    // ============================================
-    function renderChart() {
-        const days = [];
-        const today = new Date();
-        for (let i = 6; i >= 0; i--) {
-            const d = new Date(today);
-            d.setDate(d.getDate() - i);
-            days.push(d);
-        }
-
-        const countsByDay = days.map(d => {
-            const dayStr = d.toDateString();
-            return currentOrders.filter(o => new Date(o.created_at).toDateString() === dayStr).length;
-        });
-
-        const max = Math.max(...countsByDay, 1);
-        const total = countsByDay.reduce((a, b) => a + b, 0);
-        document.getElementById('chartTotal').textContent = `${total} commande${total !== 1 ? 's' : ''}`;
-
-        document.getElementById('chartBars').innerHTML = days.map((d, i) => {
-            const heightPct = Math.max((countsByDay[i] / max) * 100, 4);
-            const label = d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '');
-            return `
-                <div class="chart-bar-col" title="${countsByDay[i]} commande(s) le ${d.toLocaleDateString('fr-FR')}">
-                    <div class="chart-bar ${countsByDay[i] > 0 ? 'has-orders' : ''}" style="height: ${heightPct}%"></div>
-                    <div class="chart-bar-label">${label}</div>
-                </div>
-            `;
-        }).join('');
-    }
-
-    // ============================================
-    // RECHERCHE & TRI
-    // ============================================
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-        searchQuery = e.target.value.trim().toLowerCase();
-        renderOrders();
-    });
-    document.getElementById('sortSelect').addEventListener('change', (e) => {
-        currentSort = e.target.value;
-        renderOrders();
-    });
-
-    function getInitials(name) {
-        return (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('');
     }
 
     function renderOrders() {
         const list = document.getElementById('ordersList');
-
-        let filtered = currentFilter === 'all'
-            ? [...currentOrders]
+        const filtered = currentFilter === 'all'
+            ? currentOrders
             : currentOrders.filter(o => o.status === currentFilter);
 
-        if (searchQuery) {
-            filtered = filtered.filter(o =>
-                (o.customer_name || '').toLowerCase().includes(searchQuery) ||
-                (o.customer_phone || '').toLowerCase().includes(searchQuery)
-            );
-        }
-
-        filtered.sort((a, b) => {
-            if (currentSort === 'date_desc') return new Date(b.created_at) - new Date(a.created_at);
-            if (currentSort === 'date_asc') return new Date(a.created_at) - new Date(b.created_at);
-            if (currentSort === 'amount_desc') return Number(b.subtotal) - Number(a.subtotal);
-            if (currentSort === 'amount_asc') return Number(a.subtotal) - Number(b.subtotal);
-            return 0;
-        });
-
         if (filtered.length === 0) {
-            list.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i>Aucune commande ici pour le moment</div>`;
-            updateBulkBar();
+            list.innerHTML = `<div class="empty-state">Aucune commande ici pour le moment 🌸</div>`;
             return;
         }
 
@@ -854,49 +491,41 @@
             const date = new Date(order.created_at).toLocaleString('fr-FR', {
                 day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
             });
-            const itemsHtml = (order.items || []).map(item => `
-                <div>
-                    ${item.name}${item.category ? ` <span class="item-category">· ${item.category}</span>` : ''} × ${item.quantity} — ${(item.price * item.quantity).toFixed(2)} ${order.currency}
-                </div>
-            `).join('');
-            const isSelected = selectedIds.has(order.id);
+            const itemsHtml = (order.items || []).map(item =>
+                `<div>${item.name} × ${item.quantity} — ${(item.price * item.quantity).toFixed(2)} ${order.currency}</div>`
+            ).join('');
 
             return `
-                <div class="order-card ${isSelected ? 'selected' : ''}">
-                    <input type="checkbox" class="order-checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect('${order.id}')">
-                    <div class="order-avatar">${getInitials(order.customer_name)}</div>
-                    <div class="order-body">
-                        <div class="order-top">
-                            <div>
-                                <div class="order-customer">${order.customer_name}</div>
-                                <div class="order-date">${date}</div>
-                            </div>
-                            <span class="status-badge status-${order.status}">${STATUS_LABELS[order.status] || order.status}</span>
+                <div class="order-card">
+                    <div class="order-top">
+                        <div>
+                            <div class="order-customer">${order.customer_name}</div>
+                            <div class="order-date">${date}</div>
                         </div>
-                        <div class="order-details">
-                            <div><i class="fas fa-phone"></i> ${order.customer_phone}</div>
-                            <div><i class="fas fa-location-dot"></i> ${order.customer_city || '—'} · ${order.customer_address || '—'}</div>
-                            ${order.customer_notes ? `<div><i class="fas fa-note-sticky"></i> ${order.customer_notes}</div>` : ''}
-                        </div>
-                        <div class="order-items">
-                            ${itemsHtml}
-                            <div class="order-subtotal">Sous-total : ${Number(order.subtotal).toFixed(2)} ${order.currency}</div>
-                        </div>
-                        <div class="order-actions">
-                            <select onchange="updateStatus('${order.id}', this.value)">
-                                <option value="nouvelle" ${order.status === 'nouvelle' ? 'selected' : ''}>Nouvelle</option>
-                                <option value="en_cours" ${order.status === 'en_cours' ? 'selected' : ''}>En cours</option>
-                                <option value="validee" ${order.status === 'validee' ? 'selected' : ''}>Prête</option>
-                                <option value="livree" ${order.status === 'livree' ? 'selected' : ''}>Livrée</option>
-                            </select>
-                            ${actionButtonHtml(order)}
-                        </div>
+                        <span class="status-badge status-${order.status}">${STATUS_LABELS[order.status] || order.status}</span>
+                    </div>
+                    <div class="order-details">
+                        <b>Tél :</b> ${order.customer_phone} &nbsp;•&nbsp;
+                        <b>Ville :</b> ${order.customer_city || '—'} &nbsp;•&nbsp;
+                        <b>Quartier :</b> ${order.customer_address || '—'}
+                        ${order.customer_notes ? `<br><b>Note :</b> ${order.customer_notes}` : ''}
+                    </div>
+                    <div class="order-items">
+                        ${itemsHtml}
+                        <div class="order-subtotal">Sous-total : ${Number(order.subtotal).toFixed(2)} ${order.currency}</div>
+                    </div>
+                    <div class="order-actions">
+                        <select onchange="updateStatus('${order.id}', this.value)">
+                            <option value="nouvelle" ${order.status === 'nouvelle' ? 'selected' : ''}>🆕 Nouvelle</option>
+                            <option value="en_cours" ${order.status === 'en_cours' ? 'selected' : ''}>⏳ En cours</option>
+                            <option value="validee" ${order.status === 'validee' ? 'selected' : ''}>📦 Prête</option>
+                            <option value="livree" ${order.status === 'livree' ? 'selected' : ''}>✅ Livrée</option>
+                        </select>
+                        ${actionButtonHtml(order)}
                     </div>
                 </div>
             `;
         }).join('');
-
-        updateBulkBar();
     }
 
     async function updateStatus(orderId, newStatus) {
@@ -915,12 +544,13 @@
     // Choisit le bouton WhatsApp à afficher selon l'étape de la commande
     function actionButtonHtml(order) {
         if (order.status === 'nouvelle') {
-            return `<button class="btn-confirm-wa" onclick="sendConfirmation('${order.id}')"><i class="fab fa-whatsapp"></i> Confirmer réception</button>`;
+            return `<button class="btn-confirm-wa" onclick="sendConfirmation('${order.id}')">💬 Confirmer réception (WhatsApp)</button>`;
         }
         if (order.status === 'en_cours') {
-            return `<button class="btn-confirm-wa btn-ready-wa" onclick="sendReadyMessage('${order.id}')"><i class="fab fa-whatsapp"></i> Commande prête</button>`;
+            return `<button class="btn-confirm-wa btn-ready-wa" onclick="sendReadyMessage('${order.id}')">📦 Commande prête (WhatsApp)</button>`;
         }
-        return `<span class="already-sent"><i class="fas fa-check"></i> Messages envoyés</span>`;
+        // validee ou livree : les deux messages ont déjà été envoyés
+        return `<span class="already-sent">✓ Messages envoyés</span>`;
     }
 
     function sendConfirmation(orderId) {
@@ -933,6 +563,7 @@
             `📦 Délai de livraison estimé : 3 à 4 jours\n\n` +
             `Nous vous recontactons dès que votre colis est en route. Merci de votre confiance 💛`;
 
+        // Marque la commande comme "en_cours" automatiquement lors de l'envoi de la confirmation
         if (order.status === 'nouvelle') {
             updateStatus(orderId, 'en_cours');
         }
@@ -949,6 +580,7 @@
             `Elle sera livrée très prochainement.\n\n` +
             `Merci pour votre confiance 💛`;
 
+        // Marque la commande comme "validee" (prête) automatiquement lors de l'envoi
         if (order.status === 'en_cours') {
             updateStatus(orderId, 'validee');
         }
@@ -957,56 +589,13 @@
     }
 
     // ============================================
-    // SÉLECTION MULTIPLE
-    // ============================================
-    function toggleSelect(orderId) {
-        if (selectedIds.has(orderId)) selectedIds.delete(orderId);
-        else selectedIds.add(orderId);
-        renderOrders();
-    }
-
-    function clearSelection() {
-        selectedIds.clear();
-        renderOrders();
-    }
-
-    function updateBulkBar() {
-        const bar = document.getElementById('bulkBar');
-        const count = selectedIds.size;
-        if (count === 0) {
-            bar.classList.remove('show');
-            return;
-        }
-        bar.classList.add('show');
-        document.getElementById('bulkCount').textContent = `${count} commande${count > 1 ? 's' : ''} sélectionnée${count > 1 ? 's' : ''}`;
-    }
-
-    async function bulkUpdateStatus(newStatus) {
-        const ids = Array.from(selectedIds);
-        if (ids.length === 0) return;
-
-        const { error } = await supabaseClient
-            .from('orders')
-            .update({ status: newStatus, updated_at: new Date().toISOString() })
-            .in('id', ids);
-
-        if (error) {
-            alert("Erreur lors de la mise à jour groupée");
-            return;
-        }
-        selectedIds.clear();
-        await loadOrders();
-    }
-
-    // ============================================
     // FILTRES
     // ============================================
     document.getElementById('filterTabs').addEventListener('click', (e) => {
-        const tab = e.target.closest('.filter-tab');
-        if (!tab) return;
+        if (!e.target.classList.contains('filter-tab')) return;
         document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentFilter = tab.dataset.status;
+        e.target.classList.add('active');
+        currentFilter = e.target.dataset.status;
         renderOrders();
     });
 
@@ -1017,6 +606,355 @@
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) await initDashboard();
     })();
+</script>
+<script>
+/* ===== EXTENSION CATALOGUE : produits, catégories, collections, stocks, accueil, images ===== */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const db = supabaseClient;
+  const CLOUD = 'https://res.cloudinary.com/dihmwqw3h/image/upload/f_auto,q_auto/';
+  const imgSrc = (x) => !x ? '' : (/^https?:|\//.test(x) ? x : CLOUD + x);
+  const S = { products: [], cats: [], cols: [], stock: {}, set: {}, pf: { q: '', cat: '', col: '' }, sf: { q: '', only: false } };
+  const UNIV = [['femme', 'Femme'], ['homme', 'Homme']], STYLES = [['minimaliste', 'Minimaliste'], ['stylish', 'Stylish'], ['maximaliste', 'Maximaliste']];
+  const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const now = () => new Date().toISOString();
+
+  function note(msg, err) {
+    const t = document.createElement('div'); t.className = 'cx-toast' + (err ? ' err' : ''); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), err ? 5000 : 2200);
+  }
+  const fail = (e) => { console.error(e); note('Erreur : ' + (e.message || e), 1); };
+
+  // ---------- IMAGES : réduction puis envoi dans Supabase Storage ----------
+  async function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    try {
+      const bmp = await createImageBitmap(file), max = 1600, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      if (k === 1 && file.size < 900000) return file;
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.86));
+      return blob || file;
+    } catch (e) { return file; }
+  }
+  async function upload(files, folder) {
+    const out = [];
+    for (const f of files) {
+      const blob = await shrink(f), ext = blob.type === 'image/jpeg' ? 'jpg' : (f.name.split('.').pop() || 'jpg').toLowerCase();
+      const path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) + '.' + ext;
+      const { error } = await db.storage.from('product-images').upload(path, blob, { contentType: blob.type || f.type, upsert: false });
+      if (error) throw error;
+      out.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+    }
+    return out;
+  }
+
+  // ---------- FORMULAIRE GÉNÉRIQUE ----------
+  function openForm(o) {
+    const st = {}; o.fields.forEach((f) => { st[f.k] = o.values[f.k] ?? (f.t === 'imgs' || f.t === 'checks' ? [] : null); });
+    const w = document.createElement('div'); w.className = 'cx-overlay';
+    w.innerHTML = '<div class="cx-modal"><div class="cx-head"><h3>' + esc(o.title) + '</h3><button class="cx-x" data-x>&times;</button></div><div class="cx-body"></div><div class="cx-foot">' +
+      (o.onDelete && !o.isNew ? '<button class="cx-btn danger" data-del>Supprimer</button>' : '') + '<span style="flex:1"></span><button class="cx-btn" data-x>Annuler</button><button class="cx-btn primary" data-save>Enregistrer</button></div></div>';
+    const body = $('.cx-body', w);
+    const imgsHtml = (f) => {
+      const list = f.t === 'img' ? (st[f.k] ? [st[f.k]] : []) : st[f.k];
+      return '<div class="cx-imgs">' + list.map((u, i) => '<div class="cx-img">' + (f.t === 'imgs' && i === 0 ? '<em>principale</em>' : '') + '<img src="' + esc(imgSrc(u)) + '" alt=""><div class="b">' +
+        (f.t === 'imgs' ? '<button type="button" data-a="up" data-k="' + f.k + '" data-i="' + i + '">←</button><button type="button" data-a="dn" data-k="' + f.k + '" data-i="' + i + '">→</button>' : '') +
+        '<button type="button" data-a="rm" data-k="' + f.k + '" data-i="' + i + '">✕</button></div></div>').join('') +
+        ((f.t === 'imgs' || !list.length) ? '<label class="cx-up">+ Ajouter<input type="file" accept="image/*" hidden ' + (f.t === 'imgs' ? 'multiple' : '') + ' data-up="' + f.k + '"></label>' : '') + '</div>';
+    };
+    const field = (f) => {
+      const v = st[f.k] ?? '', cls = 'cx-f' + (f.full || ['textarea', 'imgs', 'img', 'checks', 'json'].includes(f.t) ? ' full' : '');
+      const ro = f.ro && !o.isNew ? ' readonly' : '', hint = f.h ? '<small>' + f.h + '</small>' : '';
+      if (f.t === 'check') return '<label class="cx-chk ' + cls + '"><input type="checkbox" data-k="' + f.k + '"' + (v ? ' checked' : '') + '> ' + f.l + '</label>';
+      let inner;
+      if (f.t === 'textarea') inner = '<textarea data-k="' + f.k + '">' + esc(v) + '</textarea>';
+      else if (f.t === 'json') inner = '<textarea class="json" data-k="' + f.k + '">' + esc(JSON.stringify(v, null, 1)) + '</textarea>';
+      else if (f.t === 'select') inner = '<select data-k="' + f.k + '">' + f.opts.map(([a, b]) => '<option value="' + esc(a) + '"' + (String(v) === String(a) ? ' selected' : '') + '>' + esc(b) + '</option>').join('') + '</select>';
+      else if (f.t === 'checks') inner = '<div class="cx-checks">' + f.opts.map(([a, b]) => '<label><input type="checkbox" data-ks="' + f.k + '" value="' + esc(a) + '"' + (st[f.k].includes(a) ? ' checked' : '') + '> ' + esc(b) + '</label>').join('') + '</div>';
+      else if (f.t === 'img' || f.t === 'imgs') inner = '<div data-box="' + f.k + '">' + imgsHtml(f) + '</div>';
+      else inner = '<input type="' + (f.t === 'number' ? 'number' : 'text') + '" ' + (f.t === 'number' ? 'step="any" ' : '') + 'data-k="' + f.k + '" value="' + esc(v) + '" placeholder="' + esc(f.ph || '') + '"' + ro + '>';
+      return '<div class="' + cls + '"><span>' + f.l + (f.req ? ' *' : '') + '</span>' + inner + hint + '</div>';
+    };
+    body.innerHTML = o.fields.map(field).join('');
+    const paint = (k) => { const f = o.fields.find((x) => x.k === k); $('[data-box="' + k + '"]', w).innerHTML = imgsHtml(f); };
+    w.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-a]');
+      if (a) { const k = a.dataset.k, i = +a.dataset.i, f = o.fields.find((x) => x.k === k);
+        if (f.t === 'img') st[k] = null; else { const l = st[k]; if (a.dataset.a === 'rm') l.splice(i, 1); else { const j = a.dataset.a === 'up' ? i - 1 : i + 1; if (j >= 0 && j < l.length) [l[i], l[j]] = [l[j], l[i]]; } }
+        paint(k); return; }
+      if (e.target.closest('[data-x]') || e.target === w) return w.remove();
+      if (e.target.closest('[data-del]') && confirm('Supprimer définitivement « ' + (o.values.name || o.values.label || o.values.id || o.values.slug || o.values.key) + ' » ?')) o.onDelete().then(() => w.remove()).catch(fail);
+      if (e.target.closest('[data-save]')) save(e.target.closest('[data-save]'));
+    });
+    w.addEventListener('change', async (e) => {
+      const k = e.target.dataset.up; if (!k || !e.target.files.length) return;
+      const f = o.fields.find((x) => x.k === k); const lab = e.target.closest('label'); lab.firstChild.textContent = 'Envoi…';
+      try { const urls = await upload([...e.target.files], f.folder || 'divers'); if (f.t === 'img') st[k] = urls[0]; else st[k].push(...urls); }
+      catch (err) { fail(err); } paint(k);
+    });
+    async function save(btn) {
+      const v = {};
+      for (const f of o.fields) {
+        if (f.t === 'imgs' || f.t === 'img') { v[f.k] = st[f.k]; continue; }
+        if (f.t === 'checks') { v[f.k] = $$('[data-ks="' + f.k + '"]', w).filter((c) => c.checked).map((c) => c.value); continue; }
+        const el = $('[data-k="' + f.k + '"]', w); if (!el) continue;
+        if (f.t === 'check') v[f.k] = el.checked;
+        else if (f.t === 'number') v[f.k] = el.value === '' ? null : parseFloat(el.value);
+        else if (f.t === 'json') { try { v[f.k] = JSON.parse(el.value || 'null'); } catch (err) { return note('JSON invalide dans « ' + f.l + ' »', 1); } }
+        else v[f.k] = el.value.trim() === '' ? null : el.value.trim();
+        if (f.req && (v[f.k] === null || v[f.k] === '')) return note('Champ obligatoire : ' + f.l, 1);
+      }
+      btn.disabled = true; try { await o.onSave(v); w.remove(); } catch (err) { fail(err); btn.disabled = false; }
+    }
+    document.body.appendChild(w);
+  }
+
+  // ---------- CHARGEMENT ----------
+  async function loadAll() {
+    const q = (t, o) => db.from(t).select('*').order(o, { ascending: true });
+    const r = await Promise.all([q('products', 'sort'), q('categories', 'sort'), q('collections', 'sort'), db.from('stock').select('*'), db.from('site_settings').select('*')]);
+    const bad = r.find((x) => x.error); if (bad) note('Chargement : ' + bad.error.message, 1);
+    S.products = r[0].data || []; S.cats = r[1].data || []; S.cols = r[2].data || [];
+    S.stock = Object.fromEntries((r[3].data || []).map((x) => [x.sku, x.qty])); S.set = Object.fromEntries((r[4].data || []).map((x) => [x.key, x.value]));
+  }
+  const setSetting = async (key, value) => { const { error } = await db.from('site_settings').upsert({ key, value, updated_at: now() }); if (error) throw error; S.set[key] = value; };
+  const catOpts = () => S.cats.map((c) => [c.key, c.label]);
+  const colOpts = () => [['', '— Aucune —']].concat(S.cols.map((c) => [c.slug, c.name]));
+  const stockBadge = (p) => { const q = S.stock[p.id]; if (q !== undefined) return q <= 0 ? '<span class="cx-badge out">Épuisé</span>' : '<span class="cx-badge ' + (q <= 3 ? 'low' : 'ok') + '">Stock : ' + q + '</span>'; return p.out_of_stock ? '<span class="cx-badge out">Rupture</span>' : '<span class="cx-badge">Non suivi</span>'; };
+
+  // ---------- PRODUITS ----------
+  function paintProducts() {
+    const f = S.pf, qq = f.q.toLowerCase();
+    const rows = S.products.filter((p) => !p.is_essential && (!qq || (p.name + ' ' + p.id).toLowerCase().includes(qq)) && (!f.cat || p.category.includes(f.cat)) && (!f.col || (f.col === '-' ? !p.collection : p.collection === f.col)));
+    $('#plist').innerHTML = '<div class="cx-count">' + rows.length + ' produit(s)</div>' + rows.map((p) =>
+      '<div class="cx-row' + (p.active ? '' : ' off') + '"><img class="cx-thumb" loading="lazy" src="' + esc(imgSrc(p.image)) + '" alt=""><div class="cx-main"><b>' + esc(p.name) + (p.active ? '' : ' (masqué)') + '</b><small>' +
+      esc(p.id) + ' · ' + esc(p.category.join(', ')) + ' · ' + esc(p.univers.join('/')) + (p.collection ? ' · ' + esc(p.collection) : '') + '</small></div><span class="cx-price">' + Number(p.price).toFixed(2) + ' TND</span>' + stockBadge(p) +
+      '<button class="cx-btn sm" data-edit="' + esc(p.id) + '">Modifier</button></div>').join('');
+  }
+  function renderProducts() {
+    const el = $('#pane-products'), f = S.pf;
+    el.innerHTML = '<div class="cx-bar"><input type="search" id="pq" placeholder="Rechercher un produit…" value="' + esc(f.q) + '"><select id="pc"><option value="">Toutes catégories</option>' +
+      S.cats.map((c) => '<option value="' + c.key + '"' + (f.cat === c.key ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('') + '</select><select id="pl"><option value="">Toutes collections</option><option value="-"' + (f.col === '-' ? ' selected' : '') + '>Hors collection</option>' +
+      S.cols.map((c) => '<option value="' + c.slug + '"' + (f.col === c.slug ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select><button class="cx-btn primary" data-new>+ Nouveau produit</button></div><div id="plist"></div>';
+    paintProducts();
+  }
+  function productForm(p, essential) {
+    const isNew = !p; p = p || { price: 0, category: [], univers: essential ? ['homme'] : ['femme'], style: [], images: [], variants: [], essential_opts: {}, active: true, is_new: false, out_of_stock: false, is_essential: !!essential, sort: (S.products.reduce((m, x) => Math.max(m, x.sort), 0) + 10) };
+    const imgs = [p.image, ...(p.images || [])].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i);
+    const vals = Object.assign({}, p, { images: imgs, stockQty: S.stock[p.id] ?? null, variants: p.variants || [], essential_opts: p.essential_opts || {} });
+    const fields = [
+      { k: 'name', l: 'Nom', t: 'text', req: 1 }, { k: 'id', l: 'Identifiant', t: 'text', ro: 1, ph: 'auto (ex : kd-001)', h: 'Ne change plus après création.' },
+      { k: 'price', l: 'Prix (TND)', t: 'number', req: 1 }, { k: 'subtitle', l: 'Sous-titre', t: 'text', ph: 'ex : Collier en acier inoxydable' },
+      { k: 'images', l: 'Photos (la 1re est la photo principale)', t: 'imgs', folder: 'products' },
+      { k: 'category', l: 'Catégories', t: 'checks', opts: catOpts() }, { k: 'univers', l: 'Univers', t: 'checks', opts: UNIV }, { k: 'style', l: 'Styles', t: 'checks', opts: STYLES },
+      { k: 'collection', l: 'Collection', t: 'select', opts: colOpts() }, { k: 'sort', l: 'Ordre d’affichage', t: 'number' },
+      { k: 'stockQty', l: 'Quantité en stock', t: 'number', h: 'Laisser vide = stock non suivi. La quantité diminue à chaque commande.' },
+      { k: 'is_new', l: 'Badge « Nouveau »', t: 'check' }, { k: 'out_of_stock', l: 'Rupture manuelle', t: 'check' }, { k: 'active', l: 'Visible sur le site', t: 'check' },
+      { k: 'is_essential', l: 'Essentiel (page Homme uniquement, hors catégories)', t: 'check' },
+      { k: 'variants', l: 'Variantes (JSON avancé)', t: 'json' }, { k: 'essential_opts', l: 'Options Essentiel : tailles / couleurs (JSON avancé)', t: 'json' }
+    ];
+    openForm({ title: isNew ? 'Nouveau produit' : 'Modifier : ' + p.name, fields, values: vals, isNew,
+      onDelete: async () => { const a = await db.from('products').delete().eq('id', p.id); if (a.error) throw a.error; await db.from('stock').delete().eq('sku', p.id); await loadAll(); renderAll(); note('Produit supprimé'); },
+      onSave: async (v) => {
+        const qty = v.stockQty; delete v.stockQty;
+        v.id = isNew ? (v.id || slug(v.name)) : p.id;
+        if (isNew && S.products.some((x) => x.id === v.id)) throw new Error('Cet identifiant existe déjà : ' + v.id);
+        v.image = v.images[0] || null; v.images = v.images.length > 1 ? v.images : []; v.collection = v.collection || null; v.updated_at = now(); v.variants = v.variants || []; v.essential_opts = v.essential_opts || {};
+        const r = await db.from('products').upsert(v, { onConflict: 'id' }); if (r.error) throw r.error;
+        if (qty === null || isNaN(qty)) { if (S.stock[v.id] !== undefined) await db.from('stock').delete().eq('sku', v.id); }
+        else { const s = await db.from('stock').upsert({ sku: v.id, qty: Math.max(0, Math.floor(qty)), updated_at: now() }); if (s.error) throw s.error; }
+        await loadAll(); renderAll(); note('Produit enregistré');
+      } });
+  }
+
+  // ---------- CATÉGORIES / COLLECTIONS ----------
+  function renderCats() {
+    $('#pane-cats').innerHTML = '<div class="cx-bar"><button class="cx-btn primary" data-newcat>+ Nouvelle catégorie</button></div>' + S.cats.map((c) =>
+      '<div class="cx-row' + (c.active ? '' : ' off') + '"><div class="cx-main"><b>' + esc(c.label) + (c.label_homme ? ' <small style="display:inline">(Homme : ' + esc(c.label_homme) + ')</small>' : '') + '</b><small>' + esc(c.key) + ' · ' + esc(c.univers.join(' + ')) + ' · ' +
+      S.products.filter((p) => p.category.includes(c.key)).length + ' produit(s)</small></div><button class="cx-btn sm" data-editcat="' + esc(c.key) + '">Modifier</button></div>').join('');
+  }
+  function catForm(c) {
+    const isNew = !c; c = c || { univers: ['femme'], sort: S.cats.reduce((m, x) => Math.max(m, x.sort), 0) + 10, active: true };
+    openForm({ title: isNew ? 'Nouvelle catégorie' : 'Catégorie : ' + c.label, isNew, values: c,
+      fields: [{ k: 'label', l: 'Nom affiché', t: 'text', req: 1 }, { k: 'key', l: 'Clé technique', t: 'text', ro: 1, ph: 'auto', h: 'Utilisée par les produits. Ne change plus après création.' }, { k: 'label_homme', l: 'Nom affiché côté Homme (si différent)', t: 'text' },
+        { k: 'univers', l: 'Visible dans l’univers', t: 'checks', opts: UNIV }, { k: 'sort', l: 'Ordre', t: 'number' }, { k: 'active', l: 'Visible', t: 'check' }],
+      onDelete: async () => { const n = S.products.filter((p) => p.category.includes(c.key)).length; if (n) throw new Error(n + ' produit(s) utilisent encore cette catégorie. Désactive-la plutôt.'); const r = await db.from('categories').delete().eq('key', c.key); if (r.error) throw r.error; await loadAll(); renderAll(); },
+      onSave: async (v) => { v.key = isNew ? (v.key || slug(v.label)) : c.key; const r = await db.from('categories').upsert(v, { onConflict: 'key' }); if (r.error) throw r.error; await loadAll(); renderAll(); note('Catégorie enregistrée'); } });
+  }
+  function renderCols() {
+    $('#pane-cols').innerHTML = '<div class="cx-bar"><button class="cx-btn primary" data-newcol>+ Nouvelle collection</button></div>' + S.cols.map((c) =>
+      '<div class="cx-row' + (c.active ? '' : ' off') + '"><img class="cx-thumb" src="' + esc(imgSrc(c.tile_image)) + '" alt=""><div class="cx-main"><b>' + esc(c.name) + '</b><small>' + esc(c.slug) + ' · ' + S.products.filter((p) => p.collection === c.slug).length + ' produit(s)</small></div><button class="cx-btn sm" data-editcol="' + esc(c.slug) + '">Modifier</button></div>').join('');
+  }
+  function colForm(c) {
+    const isNew = !c; c = c || { sort: S.cols.reduce((m, x) => Math.max(m, x.sort), 0) + 10, active: true, overlay_gradient: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)' };
+    openForm({ title: isNew ? 'Nouvelle collection' : 'Collection : ' + c.name, isNew, values: c,
+      fields: [{ k: 'name', l: 'Nom', t: 'text', req: 1 }, { k: 'slug', l: 'Identifiant', t: 'text', ro: 1, ph: 'auto (ex : kaleido)' }, { k: 'eyebrow', l: 'Sur-titre', t: 'text', ph: 'Nouvelle collection' }, { k: 'sort', l: 'Ordre', t: 'number' },
+        { k: 'quote', l: 'Texte de présentation', t: 'textarea' }, { k: 'tile_image', l: 'Image de la vignette (accueil)', t: 'img', folder: 'collections' }, { k: 'background_image', l: 'Image de fond de la page', t: 'img', folder: 'collections', h: 'Si vide, l’image de la vignette est utilisée.' },
+        { k: 'background_video', l: 'Vidéo de fond (chemin ou lien .mp4, facultatif)', t: 'text', full: 1 }, { k: 'overlay_gradient', l: 'Voile sur le fond (CSS)', t: 'text', full: 1 }, { k: 'active', l: 'Visible sur le site', t: 'check' }],
+      onDelete: async () => { const n = S.products.filter((p) => p.collection === c.slug).length; if (n) throw new Error(n + ' produit(s) sont dans cette collection. Désactive-la plutôt.'); const r = await db.from('collections').delete().eq('slug', c.slug); if (r.error) throw r.error; await loadAll(); renderAll(); },
+      onSave: async (v) => { v.slug = isNew ? (v.slug || slug(v.name)) : c.slug; v.extra = c.extra || {}; const r = await db.from('collections').upsert(v, { onConflict: 'slug' }); if (r.error) throw r.error; await loadAll(); renderAll(); note('Collection enregistrée'); } });
+  }
+
+  // ---------- STOCKS ----------
+  function skuList() {
+    const m = new Map();
+    S.products.forEach((p) => {
+      if (p.is_essential) { const o = p.essential_opts || {}, sz = o.sizes || [], co = o.colors || [];
+        const skus = sz.length && co.length ? sz.flatMap((s) => co.map((c) => [p.id + '-' + s.label.replace(/\s/g, '') + '-' + c.label.toLowerCase(), s.label + ' / ' + c.label])) : sz.length ? sz.map((s) => [p.id + '-' + s.label.replace(/\s/g, ''), s.label]) : co.length ? co.map((c) => [p.id + '-' + c.label.toLowerCase(), c.label]) : [[p.id, '']];
+        skus.forEach(([k, l]) => m.set(k, p.name + (l ? ' — ' + l : '') + ' (essentiel)'));
+      } else { m.set(p.id, p.name); (p.variants || []).forEach((v) => m.set(v.id, p.name + ' — ' + v.color)); }
+    });
+    Object.keys(S.stock).forEach((k) => { if (!m.has(k)) m.set(k, '(SKU libre)'); });
+    return [...m].map(([sku, name]) => ({ sku, name }));
+  }
+  function paintStock() {
+    const f = S.sf, qq = f.q.toLowerCase();
+    const rows = skuList().filter((r) => (!qq || (r.sku + ' ' + r.name).toLowerCase().includes(qq)) && (!f.only || S.stock[r.sku] !== undefined)).slice(0, 400);
+    $('#slist').innerHTML = '<div class="cx-count">' + rows.length + ' ligne(s) — vide = non suivi</div>' + rows.map((r) => {
+      const q = S.stock[r.sku];
+      return '<div class="cx-row"><div class="cx-main"><b>' + esc(r.name) + '</b><small>' + esc(r.sku) + '</small></div><input class="cx-stk" type="number" min="0" data-sku="' + esc(r.sku) + '" value="' + (q ?? '') + '" placeholder="—">' + (q === undefined ? '<span class="cx-badge">Non suivi</span>' : q <= 0 ? '<span class="cx-badge out">Épuisé</span>' : '<span class="cx-badge ' + (q <= 3 ? 'low' : 'ok') + '">En stock</span>') + '</div>';
+    }).join('');
+  }
+  function renderStock() {
+    $('#pane-stock').innerHTML = '<div class="cx-card"><h3>Stocks</h3><p>Saisis une quantité pour suivre un article : elle diminue automatiquement à chaque commande, et l’article passe en rupture à 0. Les articles sans quantité restent gérés par « Rupture manuelle ».</p><div class="cx-bar"><input type="search" id="sq" placeholder="Rechercher…" value="' + esc(S.sf.q) + '"><label class="cx-chk"><input type="checkbox" id="so"' + (S.sf.only ? ' checked' : '') + '> Suivis seulement</label>' +
+      '<input type="text" id="skuNew" placeholder="SKU libre (ex : link-argente-60cm)" style="max-width:240px"><button class="cx-btn sm" id="skuAdd">Suivre ce SKU</button></div></div><div id="slist"></div>';
+    paintStock();
+  }
+  async function setStock(sku, raw) {
+    if (raw === '') { if (S.stock[sku] === undefined) return; const r = await db.from('stock').delete().eq('sku', sku); if (r.error) throw r.error; delete S.stock[sku]; }
+    else { const q = Math.max(0, Math.floor(Number(raw))); if (isNaN(q)) return; const r = await db.from('stock').upsert({ sku, qty: q, updated_at: now() }); if (r.error) throw r.error; S.stock[sku] = q; }
+    paintStock(); note('Stock mis à jour');
+  }
+
+  // ---------- ACCUEIL ----------
+  function renderHome() {
+    const t = S.set.home_tiles || {}, ess = S.products.filter((p) => p.is_essential).sort((a, b) => a.sort - b.sort);
+    $('#pane-home').innerHTML =
+      '<div class="cx-card"><h3>Tuiles « Pour Elle / Pour Lui »</h3><p>Photo, titre et phrase d’accroche des deux grandes tuiles de l’accueil.</p>' + UNIV.map(([u, l]) => {
+        const x = t[u] || {}; return '<div class="cx-row"><img class="cx-thumb" src="' + esc(imgSrc(x.image)) + '" alt=""><div class="cx-main"><b>' + esc(x.title || '—') + '</b><small>' + l + ' · ' + esc(x.tagline || '') + '</small></div><button class="cx-btn sm" data-tile="' + u + '">Modifier</button></div>'; }).join('') + '</div>' +
+      '<div class="cx-card"><h3>Vignettes des collections</h3><p>Ordre d’affichage sur l’accueil, visibilité et image de chaque vignette.</p>' + S.cols.map((c, i) =>
+        '<div class="cx-row' + (c.active ? '' : ' off') + '"><img class="cx-thumb" src="' + esc(imgSrc(c.tile_image)) + '" alt=""><div class="cx-main"><b>' + esc(c.name) + '</b><small>' + (c.active ? 'Visible' : 'Masquée') + '</small></div><span class="cx-ord"><button class="cx-btn sm" data-cmv="' + i + '" data-d="-1">↑</button><button class="cx-btn sm" data-cmv="' + i + '" data-d="1">↓</button></span><button class="cx-btn sm" data-editcol="' + esc(c.slug) + '">Image / texte</button></div>').join('') + '</div>' +
+      '<div class="cx-card"><h3>Les Essentiels (page Homme)</h3><p>Pièces affichées dans le carrousel « Les Essentiels ». Elles ne figurent pas dans les catégories.</p><div class="cx-bar"><button class="cx-btn primary" data-newess>+ Nouvel essentiel</button></div>' + (ess.map((p, i) =>
+        '<div class="cx-row' + (p.active ? '' : ' off') + '"><img class="cx-thumb" src="' + esc(imgSrc(p.image)) + '" alt=""><div class="cx-main"><b>' + esc(p.name) + '</b><small>' + Number(p.price).toFixed(2) + ' TND · ' + (p.active ? 'Visible' : 'Masqué') + '</small></div><span class="cx-ord"><button class="cx-btn sm" data-emv="' + i + '" data-d="-1">↑</button><button class="cx-btn sm" data-emv="' + i + '" data-d="1">↓</button></span><button class="cx-btn sm" data-edit="' + esc(p.id) + '">Modifier</button></div>').join('') || '<div class="empty-state">Aucun essentiel.</div>') + '</div>';
+  }
+  async function swapSort(list, table, key, i, d) {
+    const j = i + d; if (j < 0 || j >= list.length) return;
+    const a = list[i], b = list[j]; let sa = a.sort, sb = b.sort; if (sa === sb) sb = sa + (d > 0 ? 1 : -1);
+    const r = await Promise.all([db.from(table).update({ sort: sb }).eq(key, a[key]), db.from(table).update({ sort: sa }).eq(key, b[key])]);
+    if (r.find((x) => x.error)) throw r.find((x) => x.error).error; await loadAll(); renderAll();
+  }
+  function tileForm(u) {
+    const x = (S.set.home_tiles || {})[u] || {};
+    openForm({ title: 'Tuile ' + (u === 'femme' ? 'Pour Elle' : 'Pour Lui'), isNew: false, values: x,
+      fields: [{ k: 'image', l: 'Photo de la tuile', t: 'img', folder: 'home' }, { k: 'title', l: 'Titre', t: 'text', req: 1 }, { k: 'tagline', l: 'Phrase d’accroche', t: 'textarea' }],
+      onSave: async (v) => { await setSetting('home_tiles', Object.assign({}, S.set.home_tiles || {}, { [u]: v })); renderHome(); note('Tuile enregistrée'); } });
+  }
+
+  // ---------- OUTIL : IMPORT DU CATALOGUE ACTUEL ----------
+  function grab(text, marker) {
+    let i = text.indexOf(marker); if (i < 0) throw new Error('Introuvable dans le fichier : ' + marker);
+    let j = i; while (text[j] !== '[' && text[j] !== '{') j++;
+    const open = text[j], close = open === '[' ? ']' : '}'; let d = 0, str = null, k = j;
+    for (; k < text.length; k++) { const c = text[k];
+      if (str) { if (c === '\\') k++; else if (c === str) str = null; }
+      else if (c === '"' || c === "'" || c === '`') str = c;
+      else if (c === '/' && text[k + 1] === '/') { k = text.indexOf('\n', k); if (k < 0) break; }
+      else if (c === '/' && text[k + 1] === '*') k = text.indexOf('*/', k) + 1;
+      else if (c === open) d++; else if (c === close && --d === 0) break; }
+    return text.slice(j, k + 1);
+  }
+  const lit = (s) => (new Function('return (' + s + ')'))();
+  const resolve = (x, local) => !x ? null : (/^https?:/.test(x) || local ? x : CLOUD + x);
+  const catsOf = (p) => Array.isArray(p.category) ? p.category : [p.category];
+
+  async function runImport(files, log) {
+    const get = async (name) => { const f = files[name]; if (f) return f.text(); const r = await fetch(name + '?t=' + Date.now()); if (!r.ok) throw new Error(name + ' : ' + r.status); return r.text(); };
+    const idx = await get('index.html'), uni = await get('univers.js'); let wed = ''; try { wed = await get('wedding.js'); } catch (e) { log('wedding.js non lu : ' + e.message); }
+    const P = lit(grab(idx, 'const PRODUCTS = [')), COL = lit(grab(idx, 'const COLLECTIONS = {'));
+    const MIXED = lit(grab(uni, 'const MIXED_IDS = [')), SL = lit(grab(uni, 'const STYLE_LISTS = {')), UN = lit(grab(uni, 'const UNIVERS = {'));
+    const ESS = lit(grab(uni, 'const EXCLUSIVE_ESSENTIALS = ['));
+    const styleBy = {}; Object.keys(SL).forEach((s) => SL[s].forEach((id) => { styleBy[id] = s; }));
+    log(P.length + ' produits, ' + ESS.length + ' essentiels, ' + Object.keys(COL).length + ' collection(s) lus.');
+    const prods = P.map((p, i) => {
+      const cats = catsOf(p); let un = p.univers ? [].concat(p.univers) : p.collection === 'cross' ? ['femme', 'homme'] : cats.includes('collier-homme') ? ['homme'] : MIXED.includes(p.id) ? ['femme', 'homme'] : ['femme'];
+      let st = p.style ? [].concat(p.style) : styleBy[p.id] ? [styleBy[p.id]] : p.collection === 'cross' ? ['stylish'] : [];
+      const loc = !!p.localImage;
+      return { id: p.id.trim(), name: p.name.trim(), category: cats, price: p.price, collection: p.collection || null, univers: un, style: st, subtitle: p.subtitle || null,
+        image: resolve(p.image, loc), images: (p.images || []).map((x) => resolve(x, loc)), variants: (p.variants || []).map((v) => Object.assign({}, v, { image: resolve(v.image, v.localImage || loc) })),
+        is_new: !!p.isNew, out_of_stock: !!p.outOfStock, sort: (i + 1) * 10 };
+    });
+    const used = new Set(prods.map((p) => p.id));
+    const ess = ESS.map((e, i) => { let id = slug(e.name); while (used.has(id)) id += '-2'; used.add(id);
+      const cat = /bracelet|^br-/i.test(e.name + e.id) ? 'bracelet' : 'collier-homme';
+      return { id, name: e.name.trim(), category: [cat], price: e.price, univers: ['homme'], subtitle: e.subtitle || null, image: resolve(e.image, 1), images: (e.images || []).map((x) => resolve(x, 1)), is_essential: true, sort: (i + 1) * 10,
+        essential_opts: { sizes: (e.sizes || []).map((s) => Object.assign({}, s, { image: resolve(s.image, 1) })), colors: (e.colors || []).map((c) => Object.assign({}, c, { image: resolve(c.image, 1) })), sizeGuide: resolve(e.sizeGuide, 1) } }; });
+    const cats = []; const seen = {}; let n = 0;
+    Object.entries(UN).forEach(([u, c]) => c.categories.forEach((k) => { const r = seen[k.key] || (seen[k.key] = { key: k.key, label: k.label, label_homme: null, univers: [], sort: 0, active: true });
+      if (u === 'homme' && r.univers.length && k.label !== r.label) r.label_homme = k.label; if (!r.univers.includes(u)) r.univers.push(u); }));
+    ['collier-femme', 'collier-homme', 'bracelet', 'parure', 'baya', 'chevillere', 'autres'].forEach((k) => { if (seen[k]) { seen[k].sort = (++n) * 10; cats.push(seen[k]); } });
+    Object.values(seen).forEach((r) => { if (!cats.includes(r)) { r.sort = (++n) * 10; cats.push(r); } });
+    const cols = Object.values(COL).map((c, i) => ({ slug: c.slug, name: c.name, eyebrow: c.eyebrow || null, quote: c.quote || null, tile_image: c.tileImage, background_video: c.backgroundVideo || null, background_image: c.backgroundImage || null, overlay_gradient: c.overlayGradient || null, sort: (i + 1) * 10 }));
+    if (wed) { try { const W = lit(grab(wed, 'COLLECTIONS.wedding = {')); cols.push({ slug: 'wedding', name: W.name, eyebrow: W.eyebrow || null, quote: W.quote || null, tile_image: W.tileImage, sort: (cols.length + 1) * 10, extra: { note: 'Les produits Wedding restent dans wedding.js' } }); } catch (e) { log('Collection Wedding non lue : ' + e.message); } }
+    const tiles = {}; Object.entries(UN).forEach(([u, c]) => { tiles[u] = { image: resolve(c.tileImage.src, c.tileImage.local), title: c.tileTitle, tagline: c.tagline }; });
+    const up = async (t, rows, key, label) => { if (!rows.length) return; const r = await db.from(t).upsert(rows, { onConflict: key, ignoreDuplicates: true }); if (r.error) throw new Error(label + ' : ' + r.error.message); log('✓ ' + label + ' : ' + rows.length + ' traité(s) (les existants ne sont pas écrasés)'); };
+    await up('categories', cats, 'key', 'Catégories'); await up('collections', cols, 'slug', 'Collections'); await up('products', prods.concat(ess), 'id', 'Produits + essentiels');
+    if (!S.set.home_tiles) { await setSetting('home_tiles', tiles); log('✓ Tuiles d’accueil importées'); }
+    await loadAll(); log('Terminé. Le catalogue du site est maintenant géré depuis ces onglets.');
+  }
+  function renderTools() {
+    $('#pane-tools').innerHTML = '<div class="cx-card"><h3>Importer le catalogue actuel du site</h3><p>Lit <b>index.html</b>, <b>univers.js</b> et <b>wedding.js</b> du site en ligne et recopie produits, variantes, catégories, collections, essentiels et tuiles d’accueil dans la base. Sans risque : ce qui existe déjà n’est jamais écrasé, tu peux le relancer.</p>' +
+      '<div class="cx-bar"><button class="cx-btn primary" id="impGo">Importer depuis le site</button></div><p style="margin-top:6px">Si l’import automatique échoue (admin hébergé ailleurs), choisis les fichiers à la main :</p><div class="cx-bar"><label class="cx-chk">index.html <input type="file" id="fIdx" accept=".html"></label><label class="cx-chk">univers.js <input type="file" id="fUni" accept=".js"></label><label class="cx-chk">wedding.js <input type="file" id="fWed" accept=".js"></label></div><div class="cx-log" id="impLog" style="display:none"></div></div>';
+  }
+
+  // ---------- ORCHESTRATION ----------
+  const RENDER = { products: renderProducts, cats: renderCats, cols: renderCols, stock: renderStock, home: renderHome, tools: renderTools };
+  function renderAll() { const active = $('.cx-tab.active'); if (active && RENDER[active.dataset.tab]) RENDER[active.dataset.tab](); }
+  function bind() {
+    $('#cxTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.cx-tab'); if (!b) return;
+      $$('.cx-tab').forEach((x) => x.classList.toggle('active', x === b)); $$('.cx-pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + b.dataset.tab));
+      if (RENDER[b.dataset.tab]) RENDER[b.dataset.tab]();
+    });
+    const root = $('#cxRoot');
+    root.addEventListener('click', async (e) => {
+      const g = (a) => e.target.closest('[' + a + ']'); let el;
+      try {
+        if (g('data-new')) productForm();
+        else if ((el = g('data-edit'))) productForm(S.products.find((p) => p.id === el.dataset.edit));
+        else if (g('data-newess')) productForm(null, true);
+        else if (g('data-newcat')) catForm();
+        else if ((el = g('data-editcat'))) catForm(S.cats.find((c) => c.key === el.dataset.editcat));
+        else if (g('data-newcol')) colForm();
+        else if ((el = g('data-editcol'))) colForm(S.cols.find((c) => c.slug === el.dataset.editcol));
+        else if ((el = g('data-tile'))) tileForm(el.dataset.tile);
+        else if ((el = g('data-cmv'))) await swapSort(S.cols, 'collections', 'slug', +el.dataset.cmv, +el.dataset.d);
+        else if ((el = g('data-emv'))) await swapSort(S.products.filter((p) => p.is_essential).sort((a, b) => a.sort - b.sort), 'products', 'id', +el.dataset.emv, +el.dataset.d);
+        else if (e.target.id === 'skuAdd') { const k = $('#skuNew').value.trim(); if (k) { await setStock(k, '0'); $('#skuNew').value = ''; } }
+        else if (e.target.id === 'impGo') {
+          const L = $('#impLog'); L.style.display = 'block'; L.textContent = ''; const log = (m) => { L.textContent += m + '\n'; };
+          const fs = {}; [['fIdx', 'index.html'], ['fUni', 'univers.js'], ['fWed', 'wedding.js']].forEach(([i, n]) => { const f = $('#' + i).files[0]; if (f) fs[n] = f; });
+          e.target.disabled = true; try { await runImport(fs, log); } catch (err) { log('✗ ' + err.message); } e.target.disabled = false;
+        }
+      } catch (err) { fail(err); }
+    });
+    root.addEventListener('input', (e) => {
+      if (e.target.id === 'pq') { S.pf.q = e.target.value; paintProducts(); } else if (e.target.id === 'sq') { S.sf.q = e.target.value; paintStock(); }
+    });
+    root.addEventListener('change', async (e) => {
+      if (e.target.id === 'pc') { S.pf.cat = e.target.value; paintProducts(); } else if (e.target.id === 'pl') { S.pf.col = e.target.value; paintProducts(); }
+      else if (e.target.id === 'so') { S.sf.only = e.target.checked; paintStock(); }
+      else if (e.target.dataset.sku) { try { await setStock(e.target.dataset.sku, e.target.value); } catch (err) { fail(err); } }
+    });
+  }
+  window.initCatalog = async function () {
+    if (window.initCatalog.done) return; window.initCatalog.done = true;
+    bind(); await loadAll(); renderAll();
+  };
+  if ($('#dashboard').style.display === 'block') window.initCatalog();
+})();
+
 </script>
 </body>
 </html>
